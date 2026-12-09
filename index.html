@@ -128,10 +128,21 @@
           <p><strong>AI automation:</strong> Built n8n workflows connecting REST APIs, webhooks, and AI services. See the <a href="#projects">selected projects</a> for examples.</p>
         </div>
         <div class="card">
-          <h4>What I’m focusing on next</h4>
-          <p><strong>Applied AI:</strong> pgvector retrieval, model APIs with tool calling and structured outputs, and LangGraph workflows that branch, pause for human review, and resume. Evaluate retrieval and citation accuracy, and trace requests with LangSmith or Langfuse.</p>
-          <p><strong>AI infrastructure:</strong> PyTorch fundamentals and serving models with vLLM. Explore GPU scheduling, batching, and quantization, and benchmark latency and throughput with deployment metrics.</p>
+          <h4>Next portfolio milestones</h4>
+          <p><strong>First:</strong> Evaluate the document Q&amp;A app on 20 questions, checking retrieval quality, citation accuracy, and when to say the source doesn’t have an answer.</p>
+          <p><strong>Later:</strong> Benchmark a vLLM deployment for latency and throughput, comparing batching or quantization settings.</p>
         </div>
+      </div>
+      <div class="card section" id="ai-learning-roadmap">
+        <h4>AI learning roadmap</h4>
+        <p>What I plan to practice next. Tools listed as alternatives are options, not prerequisites.</p>
+        <ol>
+          <li><strong>Models &amp; inference:</strong> Start with one managed model API and Ollama. Learn tool calling and structured outputs. Move to vLLM and GPU scheduling later; SGLang and TensorRT-LLM are alternatives.</li>
+          <li><strong>Data &amp; RAG:</strong> Ingest documents with Unstructured or web pages with Firecrawl. Use embeddings, pgvector, hybrid search, and reranking; evaluate retrieval and citations.</li>
+          <li><strong>Orchestration:</strong> Use LangChain and LangGraph for branching, human review, and resume. Learn MCP for tool integration and consider A2A only when separate agents need to work together.</li>
+          <li><strong>Fine-tuning (optional specialization):</strong> Study PyTorch and Hugging Face Transformers, then try LoRA or QLoRA. Track experiments in W&amp;B or MLflow.</li>
+          <li><strong>Production:</strong> Trace with LangSmith or Langfuse, package with Docker, and run on Kubernetes. Explore Amazon Bedrock as an AWS extension once the baseline works.</li>
+        </ol>
       </div>
     </div>
     <div id="technical-familiarity" class="section" aria-labelledby="technical-familiarity-title" role="region">
