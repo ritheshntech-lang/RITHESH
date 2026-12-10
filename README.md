@@ -15,3 +15,7 @@ The intended GitHub Pages URL is https://ritheshntech-lang.github.io/RITHESH/. A
 Only include client material that is cleared for public sharing. Add measured outcomes with a test baseline. Move planned projects into the completed case studies once their code or demo is available.
 
 Run `python3 tests/smoke.py` to check local links, markup structure, and the image budget.
+
+## Theme switcher
+
+The Theme menu is on the portfolio and résumé. A choice stays in the current browser, and the résumé keeps its plain print style. Run `node --test tests/theme.test.cjs` to verify switching and storage behavior.

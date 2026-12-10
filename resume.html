@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Résumé of Rithesh N, AI automation engineer.">
 <title>Résumé | Rithesh N</title>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="portfolio.css">
 </head>
 <body class="resume-page">
 <main class="resume">
-  <nav class="resume-nav" aria-label="Résumé navigation"><a href="./">← Portfolio</a><button type="button" onclick="window.print()">Print / save as PDF</button></nav>
+  <nav class="resume-nav" aria-label="Résumé navigation"><a href="./">← Portfolio</a><label class="theme-picker" hidden>
+      <span>Theme</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      <select name="portfolio-theme" aria-label="Color theme">
+        <option value="original">Original Dark</option>
+        <option value="mocha">Mocha &amp; Lavender</option>
+        <option value="aubergine">Aubergine &amp; Marigold</option>
+        <option value="neon">Neon Noir</option>
+      </select>
+    </label><button type="button" onclick="window.print()">Print / save as PDF</button></nav>
   <header>
     <p class="kicker">Résumé</p>
     <h1>Rithesh N</h1>
