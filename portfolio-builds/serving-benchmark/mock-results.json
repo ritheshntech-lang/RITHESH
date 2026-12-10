@@ -1,0 +1,25 @@
+{
+  "model": "mock",
+  "requests": 12,
+  "concurrency": 3,
+  "max_tokens": 64,
+  "warmups": 2,
+  "pattern": "closed loop; warmups excluded; 4 fixed prompts",
+  "elapsed_s": 0.0142,
+  "succeeded": 12,
+  "errors": [],
+  "error_rate": 0.0,
+  "requests_per_s": 845.89,
+  "ttft": {
+    "p50_ms": 2.43,
+    "p95_ms": 5.09
+  },
+  "end_to_end": {
+    "p50_ms": 2.52,
+    "p95_ms": 5.12
+  },
+  "usage_coverage": 12,
+  "completion_tokens_per_s": 1691.78,
+  "config": "loopback-sse",
+  "target_kind": "mock"
+}

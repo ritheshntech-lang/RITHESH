@@ -1,0 +1,4 @@
+-r support-copilot/requirements-optional.txt
+-r mcp-docs/requirements.txt
+-r webhook-gateway/requirements.txt
+-r llm-gateway/requirements.txt

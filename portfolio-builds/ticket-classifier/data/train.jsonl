@@ -1,0 +1,192 @@
+{"family": "billing/duplicate", "id": "billing/duplicate/0/0", "label": "billing", "text": "charged twice"}
+{"family": "billing/duplicate", "id": "billing/duplicate/0/1", "label": "billing", "text": "Please help: charged twice"}
+{"family": "billing/duplicate", "id": "billing/duplicate/0/2", "label": "billing", "text": "Team, urgent: charged twice"}
+{"family": "billing/duplicate", "id": "billing/duplicate/0/3", "label": "billing", "text": "Following up: charged twice"}
+{"family": "billing/duplicate", "id": "billing/duplicate/1/0", "label": "billing", "text": "two charges on one purchase"}
+{"family": "billing/duplicate", "id": "billing/duplicate/1/1", "label": "billing", "text": "Please help: two charges on one purchase"}
+{"family": "billing/duplicate", "id": "billing/duplicate/1/2", "label": "billing", "text": "Team, urgent: two charges on one purchase"}
+{"family": "billing/duplicate", "id": "billing/duplicate/1/3", "label": "billing", "text": "Following up: two charges on one purchase"}
+{"family": "billing/duplicate", "id": "billing/duplicate/2/0", "label": "billing", "text": "duplicate payment"}
+{"family": "billing/duplicate", "id": "billing/duplicate/2/1", "label": "billing", "text": "Please help: duplicate payment"}
+{"family": "billing/duplicate", "id": "billing/duplicate/2/2", "label": "billing", "text": "Team, urgent: duplicate payment"}
+{"family": "billing/duplicate", "id": "billing/duplicate/2/3", "label": "billing", "text": "Following up: duplicate payment"}
+{"family": "billing/receipt", "id": "billing/receipt/0/0", "label": "billing", "text": "invoice missing my tax number"}
+{"family": "billing/receipt", "id": "billing/receipt/0/1", "label": "billing", "text": "Please help: invoice missing my tax number"}
+{"family": "billing/receipt", "id": "billing/receipt/0/2", "label": "billing", "text": "Team, urgent: invoice missing my tax number"}
+{"family": "billing/receipt", "id": "billing/receipt/0/3", "label": "billing", "text": "Following up: invoice missing my tax number"}
+{"family": "billing/receipt", "id": "billing/receipt/1/0", "label": "billing", "text": "need a corrected receipt"}
+{"family": "billing/receipt", "id": "billing/receipt/1/1", "label": "billing", "text": "Please help: need a corrected receipt"}
+{"family": "billing/receipt", "id": "billing/receipt/1/2", "label": "billing", "text": "Team, urgent: need a corrected receipt"}
+{"family": "billing/receipt", "id": "billing/receipt/1/3", "label": "billing", "text": "Following up: need a corrected receipt"}
+{"family": "billing/receipt", "id": "billing/receipt/2/0", "label": "billing", "text": "billing receipt has a wrong address"}
+{"family": "billing/receipt", "id": "billing/receipt/2/1", "label": "billing", "text": "Please help: billing receipt has a wrong address"}
+{"family": "billing/receipt", "id": "billing/receipt/2/2", "label": "billing", "text": "Team, urgent: billing receipt has a wrong address"}
+{"family": "billing/receipt", "id": "billing/receipt/2/3", "label": "billing", "text": "Following up: billing receipt has a wrong address"}
+{"family": "billing/refund", "id": "billing/refund/0/0", "label": "billing", "text": "refund not on statement"}
+{"family": "billing/refund", "id": "billing/refund/0/1", "label": "billing", "text": "Please help: refund not on statement"}
+{"family": "billing/refund", "id": "billing/refund/0/2", "label": "billing", "text": "Team, urgent: refund not on statement"}
+{"family": "billing/refund", "id": "billing/refund/0/3", "label": "billing", "text": "Following up: refund not on statement"}
+{"family": "billing/refund", "id": "billing/refund/1/0", "label": "billing", "text": "returned order but no refund"}
+{"family": "billing/refund", "id": "billing/refund/1/1", "label": "billing", "text": "Please help: returned order but no refund"}
+{"family": "billing/refund", "id": "billing/refund/1/2", "label": "billing", "text": "Team, urgent: returned order but no refund"}
+{"family": "billing/refund", "id": "billing/refund/1/3", "label": "billing", "text": "Following up: returned order but no refund"}
+{"family": "billing/refund", "id": "billing/refund/2/0", "label": "billing", "text": "refund still pending"}
+{"family": "billing/refund", "id": "billing/refund/2/1", "label": "billing", "text": "Please help: refund still pending"}
+{"family": "billing/refund", "id": "billing/refund/2/2", "label": "billing", "text": "Team, urgent: refund still pending"}
+{"family": "billing/refund", "id": "billing/refund/2/3", "label": "billing", "text": "Following up: refund still pending"}
+{"family": "billing/renewal", "id": "billing/renewal/0/0", "label": "billing", "text": "why did my plan renew"}
+{"family": "billing/renewal", "id": "billing/renewal/0/1", "label": "billing", "text": "Please help: why did my plan renew"}
+{"family": "billing/renewal", "id": "billing/renewal/0/2", "label": "billing", "text": "Team, urgent: why did my plan renew"}
+{"family": "billing/renewal", "id": "billing/renewal/0/3", "label": "billing", "text": "Following up: why did my plan renew"}
+{"family": "billing/renewal", "id": "billing/renewal/1/0", "label": "billing", "text": "charged after subscription renewal"}
+{"family": "billing/renewal", "id": "billing/renewal/1/1", "label": "billing", "text": "Please help: charged after subscription renewal"}
+{"family": "billing/renewal", "id": "billing/renewal/1/2", "label": "billing", "text": "Team, urgent: charged after subscription renewal"}
+{"family": "billing/renewal", "id": "billing/renewal/1/3", "label": "billing", "text": "Following up: charged after subscription renewal"}
+{"family": "billing/renewal", "id": "billing/renewal/2/0", "label": "billing", "text": "unexpected subscription bill"}
+{"family": "billing/renewal", "id": "billing/renewal/2/1", "label": "billing", "text": "Please help: unexpected subscription bill"}
+{"family": "billing/renewal", "id": "billing/renewal/2/2", "label": "billing", "text": "Team, urgent: unexpected subscription bill"}
+{"family": "billing/renewal", "id": "billing/renewal/2/3", "label": "billing", "text": "Following up: unexpected subscription bill"}
+{"family": "access/password", "id": "access/password/0/0", "label": "access", "text": "password reset email never arrived"}
+{"family": "access/password", "id": "access/password/0/1", "label": "access", "text": "Please help: password reset email never arrived"}
+{"family": "access/password", "id": "access/password/0/2", "label": "access", "text": "Team, urgent: password reset email never arrived"}
+{"family": "access/password", "id": "access/password/0/3", "label": "access", "text": "Following up: password reset email never arrived"}
+{"family": "access/password", "id": "access/password/1/0", "label": "access", "text": "cannot change the password"}
+{"family": "access/password", "id": "access/password/1/1", "label": "access", "text": "Please help: cannot change the password"}
+{"family": "access/password", "id": "access/password/1/2", "label": "access", "text": "Team, urgent: cannot change the password"}
+{"family": "access/password", "id": "access/password/1/3", "label": "access", "text": "Following up: cannot change the password"}
+{"family": "access/password", "id": "access/password/2/0", "label": "access", "text": "reset link expired"}
+{"family": "access/password", "id": "access/password/2/1", "label": "access", "text": "Please help: reset link expired"}
+{"family": "access/password", "id": "access/password/2/2", "label": "access", "text": "Team, urgent: reset link expired"}
+{"family": "access/password", "id": "access/password/2/3", "label": "access", "text": "Following up: reset link expired"}
+{"family": "access/permissions", "id": "access/permissions/0/0", "label": "access", "text": "cannot open the admin page"}
+{"family": "access/permissions", "id": "access/permissions/0/1", "label": "access", "text": "Please help: cannot open the admin page"}
+{"family": "access/permissions", "id": "access/permissions/0/2", "label": "access", "text": "Team, urgent: cannot open the admin page"}
+{"family": "access/permissions", "id": "access/permissions/0/3", "label": "access", "text": "Following up: cannot open the admin page"}
+{"family": "access/permissions", "id": "access/permissions/1/0", "label": "access", "text": "permission denied despite manager invite"}
+{"family": "access/permissions", "id": "access/permissions/1/1", "label": "access", "text": "Please help: permission denied despite manager invite"}
+{"family": "access/permissions", "id": "access/permissions/1/2", "label": "access", "text": "Team, urgent: permission denied despite manager invite"}
+{"family": "access/permissions", "id": "access/permissions/1/3", "label": "access", "text": "Following up: permission denied despite manager invite"}
+{"family": "access/permissions", "id": "access/permissions/2/0", "label": "access", "text": "my account lacks access"}
+{"family": "access/permissions", "id": "access/permissions/2/1", "label": "access", "text": "Please help: my account lacks access"}
+{"family": "access/permissions", "id": "access/permissions/2/2", "label": "access", "text": "Team, urgent: my account lacks access"}
+{"family": "access/permissions", "id": "access/permissions/2/3", "label": "access", "text": "Following up: my account lacks access"}
+{"family": "access/mfa", "id": "access/mfa/0/0", "label": "access", "text": "two-factor code not arriving"}
+{"family": "access/mfa", "id": "access/mfa/0/1", "label": "access", "text": "Please help: two-factor code not arriving"}
+{"family": "access/mfa", "id": "access/mfa/0/2", "label": "access", "text": "Team, urgent: two-factor code not arriving"}
+{"family": "access/mfa", "id": "access/mfa/0/3", "label": "access", "text": "Following up: two-factor code not arriving"}
+{"family": "access/mfa", "id": "access/mfa/1/0", "label": "access", "text": "lost my authenticator codes"}
+{"family": "access/mfa", "id": "access/mfa/1/1", "label": "access", "text": "Please help: lost my authenticator codes"}
+{"family": "access/mfa", "id": "access/mfa/1/2", "label": "access", "text": "Team, urgent: lost my authenticator codes"}
+{"family": "access/mfa", "id": "access/mfa/1/3", "label": "access", "text": "Following up: lost my authenticator codes"}
+{"family": "access/mfa", "id": "access/mfa/2/0", "label": "access", "text": "login blocked by verification code"}
+{"family": "access/mfa", "id": "access/mfa/2/1", "label": "access", "text": "Please help: login blocked by verification code"}
+{"family": "access/mfa", "id": "access/mfa/2/2", "label": "access", "text": "Team, urgent: login blocked by verification code"}
+{"family": "access/mfa", "id": "access/mfa/2/3", "label": "access", "text": "Following up: login blocked by verification code"}
+{"family": "access/lockout", "id": "access/lockout/0/0", "label": "access", "text": "account locked after too many attempts"}
+{"family": "access/lockout", "id": "access/lockout/0/1", "label": "access", "text": "Please help: account locked after too many attempts"}
+{"family": "access/lockout", "id": "access/lockout/0/2", "label": "access", "text": "Team, urgent: account locked after too many attempts"}
+{"family": "access/lockout", "id": "access/lockout/0/3", "label": "access", "text": "Following up: account locked after too many attempts"}
+{"family": "access/lockout", "id": "access/lockout/1/0", "label": "access", "text": "cannot log in since yesterday"}
+{"family": "access/lockout", "id": "access/lockout/1/1", "label": "access", "text": "Please help: cannot log in since yesterday"}
+{"family": "access/lockout", "id": "access/lockout/1/2", "label": "access", "text": "Team, urgent: cannot log in since yesterday"}
+{"family": "access/lockout", "id": "access/lockout/1/3", "label": "access", "text": "Following up: cannot log in since yesterday"}
+{"family": "access/lockout", "id": "access/lockout/2/0", "label": "access", "text": "sign-in returns account locked"}
+{"family": "access/lockout", "id": "access/lockout/2/1", "label": "access", "text": "Please help: sign-in returns account locked"}
+{"family": "access/lockout", "id": "access/lockout/2/2", "label": "access", "text": "Team, urgent: sign-in returns account locked"}
+{"family": "access/lockout", "id": "access/lockout/2/3", "label": "access", "text": "Following up: sign-in returns account locked"}
+{"family": "delivery/address", "id": "delivery/address/0/0", "label": "delivery", "text": "parcel sent to old address"}
+{"family": "delivery/address", "id": "delivery/address/0/1", "label": "delivery", "text": "Please help: parcel sent to old address"}
+{"family": "delivery/address", "id": "delivery/address/0/2", "label": "delivery", "text": "Team, urgent: parcel sent to old address"}
+{"family": "delivery/address", "id": "delivery/address/0/3", "label": "delivery", "text": "Following up: parcel sent to old address"}
+{"family": "delivery/address", "id": "delivery/address/1/0", "label": "delivery", "text": "change shipping address"}
+{"family": "delivery/address", "id": "delivery/address/1/1", "label": "delivery", "text": "Please help: change shipping address"}
+{"family": "delivery/address", "id": "delivery/address/1/2", "label": "delivery", "text": "Team, urgent: change shipping address"}
+{"family": "delivery/address", "id": "delivery/address/1/3", "label": "delivery", "text": "Following up: change shipping address"}
+{"family": "delivery/address", "id": "delivery/address/2/0", "label": "delivery", "text": "courier is at wrong building"}
+{"family": "delivery/address", "id": "delivery/address/2/1", "label": "delivery", "text": "Please help: courier is at wrong building"}
+{"family": "delivery/address", "id": "delivery/address/2/2", "label": "delivery", "text": "Team, urgent: courier is at wrong building"}
+{"family": "delivery/address", "id": "delivery/address/2/3", "label": "delivery", "text": "Following up: courier is at wrong building"}
+{"family": "delivery/late", "id": "delivery/late/0/0", "label": "delivery", "text": "order not delivered after expected date"}
+{"family": "delivery/late", "id": "delivery/late/0/1", "label": "delivery", "text": "Please help: order not delivered after expected date"}
+{"family": "delivery/late", "id": "delivery/late/0/2", "label": "delivery", "text": "Team, urgent: order not delivered after expected date"}
+{"family": "delivery/late", "id": "delivery/late/0/3", "label": "delivery", "text": "Following up: order not delivered after expected date"}
+{"family": "delivery/late", "id": "delivery/late/1/0", "label": "delivery", "text": "shipment marked delayed"}
+{"family": "delivery/late", "id": "delivery/late/1/1", "label": "delivery", "text": "Please help: shipment marked delayed"}
+{"family": "delivery/late", "id": "delivery/late/1/2", "label": "delivery", "text": "Team, urgent: shipment marked delayed"}
+{"family": "delivery/late", "id": "delivery/late/1/3", "label": "delivery", "text": "Following up: shipment marked delayed"}
+{"family": "delivery/late", "id": "delivery/late/2/0", "label": "delivery", "text": "parcel has not arrived"}
+{"family": "delivery/late", "id": "delivery/late/2/1", "label": "delivery", "text": "Please help: parcel has not arrived"}
+{"family": "delivery/late", "id": "delivery/late/2/2", "label": "delivery", "text": "Team, urgent: parcel has not arrived"}
+{"family": "delivery/late", "id": "delivery/late/2/3", "label": "delivery", "text": "Following up: parcel has not arrived"}
+{"family": "delivery/damaged", "id": "delivery/damaged/0/0", "label": "delivery", "text": "package arrived damaged"}
+{"family": "delivery/damaged", "id": "delivery/damaged/0/1", "label": "delivery", "text": "Please help: package arrived damaged"}
+{"family": "delivery/damaged", "id": "delivery/damaged/0/2", "label": "delivery", "text": "Team, urgent: package arrived damaged"}
+{"family": "delivery/damaged", "id": "delivery/damaged/0/3", "label": "delivery", "text": "Following up: package arrived damaged"}
+{"family": "delivery/damaged", "id": "delivery/damaged/1/0", "label": "delivery", "text": "courier box was broken"}
+{"family": "delivery/damaged", "id": "delivery/damaged/1/1", "label": "delivery", "text": "Please help: courier box was broken"}
+{"family": "delivery/damaged", "id": "delivery/damaged/1/2", "label": "delivery", "text": "Team, urgent: courier box was broken"}
+{"family": "delivery/damaged", "id": "delivery/damaged/1/3", "label": "delivery", "text": "Following up: courier box was broken"}
+{"family": "delivery/damaged", "id": "delivery/damaged/2/0", "label": "delivery", "text": "item damaged in shipment"}
+{"family": "delivery/damaged", "id": "delivery/damaged/2/1", "label": "delivery", "text": "Please help: item damaged in shipment"}
+{"family": "delivery/damaged", "id": "delivery/damaged/2/2", "label": "delivery", "text": "Team, urgent: item damaged in shipment"}
+{"family": "delivery/damaged", "id": "delivery/damaged/2/3", "label": "delivery", "text": "Following up: item damaged in shipment"}
+{"family": "delivery/tracking", "id": "delivery/tracking/0/0", "label": "delivery", "text": "tracking number does not work"}
+{"family": "delivery/tracking", "id": "delivery/tracking/0/1", "label": "delivery", "text": "Please help: tracking number does not work"}
+{"family": "delivery/tracking", "id": "delivery/tracking/0/2", "label": "delivery", "text": "Team, urgent: tracking number does not work"}
+{"family": "delivery/tracking", "id": "delivery/tracking/0/3", "label": "delivery", "text": "Following up: tracking number does not work"}
+{"family": "delivery/tracking", "id": "delivery/tracking/1/0", "label": "delivery", "text": "shipment status stuck"}
+{"family": "delivery/tracking", "id": "delivery/tracking/1/1", "label": "delivery", "text": "Please help: shipment status stuck"}
+{"family": "delivery/tracking", "id": "delivery/tracking/1/2", "label": "delivery", "text": "Team, urgent: shipment status stuck"}
+{"family": "delivery/tracking", "id": "delivery/tracking/1/3", "label": "delivery", "text": "Following up: shipment status stuck"}
+{"family": "delivery/tracking", "id": "delivery/tracking/2/0", "label": "delivery", "text": "cannot track my parcel"}
+{"family": "delivery/tracking", "id": "delivery/tracking/2/1", "label": "delivery", "text": "Please help: cannot track my parcel"}
+{"family": "delivery/tracking", "id": "delivery/tracking/2/2", "label": "delivery", "text": "Team, urgent: cannot track my parcel"}
+{"family": "delivery/tracking", "id": "delivery/tracking/2/3", "label": "delivery", "text": "Following up: cannot track my parcel"}
+{"family": "service/latency", "id": "service/latency/0/0", "label": "service", "text": "dashboard loads slowly"}
+{"family": "service/latency", "id": "service/latency/0/1", "label": "service", "text": "Please help: dashboard loads slowly"}
+{"family": "service/latency", "id": "service/latency/0/2", "label": "service", "text": "Team, urgent: dashboard loads slowly"}
+{"family": "service/latency", "id": "service/latency/0/3", "label": "service", "text": "Following up: dashboard loads slowly"}
+{"family": "service/latency", "id": "service/latency/1/0", "label": "service", "text": "report page takes thirty seconds"}
+{"family": "service/latency", "id": "service/latency/1/1", "label": "service", "text": "Please help: report page takes thirty seconds"}
+{"family": "service/latency", "id": "service/latency/1/2", "label": "service", "text": "Team, urgent: report page takes thirty seconds"}
+{"family": "service/latency", "id": "service/latency/1/3", "label": "service", "text": "Following up: report page takes thirty seconds"}
+{"family": "service/latency", "id": "service/latency/2/0", "label": "service", "text": "application performance degraded"}
+{"family": "service/latency", "id": "service/latency/2/1", "label": "service", "text": "Please help: application performance degraded"}
+{"family": "service/latency", "id": "service/latency/2/2", "label": "service", "text": "Team, urgent: application performance degraded"}
+{"family": "service/latency", "id": "service/latency/2/3", "label": "service", "text": "Following up: application performance degraded"}
+{"family": "service/outage", "id": "service/outage/0/0", "label": "service", "text": "dashboard blank for the whole team"}
+{"family": "service/outage", "id": "service/outage/0/1", "label": "service", "text": "Please help: dashboard blank for the whole team"}
+{"family": "service/outage", "id": "service/outage/0/2", "label": "service", "text": "Team, urgent: dashboard blank for the whole team"}
+{"family": "service/outage", "id": "service/outage/0/3", "label": "service", "text": "Following up: dashboard blank for the whole team"}
+{"family": "service/outage", "id": "service/outage/1/0", "label": "service", "text": "service unavailable"}
+{"family": "service/outage", "id": "service/outage/1/1", "label": "service", "text": "Please help: service unavailable"}
+{"family": "service/outage", "id": "service/outage/1/2", "label": "service", "text": "Team, urgent: service unavailable"}
+{"family": "service/outage", "id": "service/outage/1/3", "label": "service", "text": "Following up: service unavailable"}
+{"family": "service/outage", "id": "service/outage/2/0", "label": "service", "text": "website gives a 503 error"}
+{"family": "service/outage", "id": "service/outage/2/1", "label": "service", "text": "Please help: website gives a 503 error"}
+{"family": "service/outage", "id": "service/outage/2/2", "label": "service", "text": "Team, urgent: website gives a 503 error"}
+{"family": "service/outage", "id": "service/outage/2/3", "label": "service", "text": "Following up: website gives a 503 error"}
+{"family": "service/export", "id": "service/export/0/0", "label": "service", "text": "dashboard export crashes"}
+{"family": "service/export", "id": "service/export/0/1", "label": "service", "text": "Please help: dashboard export crashes"}
+{"family": "service/export", "id": "service/export/0/2", "label": "service", "text": "Team, urgent: dashboard export crashes"}
+{"family": "service/export", "id": "service/export/0/3", "label": "service", "text": "Following up: dashboard export crashes"}
+{"family": "service/export", "id": "service/export/1/0", "label": "service", "text": "report download gives an error"}
+{"family": "service/export", "id": "service/export/1/1", "label": "service", "text": "Please help: report download gives an error"}
+{"family": "service/export", "id": "service/export/1/2", "label": "service", "text": "Team, urgent: report download gives an error"}
+{"family": "service/export", "id": "service/export/1/3", "label": "service", "text": "Following up: report download gives an error"}
+{"family": "service/export", "id": "service/export/2/0", "label": "service", "text": "application closes on export"}
+{"family": "service/export", "id": "service/export/2/1", "label": "service", "text": "Please help: application closes on export"}
+{"family": "service/export", "id": "service/export/2/2", "label": "service", "text": "Team, urgent: application closes on export"}
+{"family": "service/export", "id": "service/export/2/3", "label": "service", "text": "Following up: application closes on export"}
+{"family": "service/webhook", "id": "service/webhook/0/0", "label": "service", "text": "webhook endpoint returning 500"}
+{"family": "service/webhook", "id": "service/webhook/0/1", "label": "service", "text": "Please help: webhook endpoint returning 500"}
+{"family": "service/webhook", "id": "service/webhook/0/2", "label": "service", "text": "Team, urgent: webhook endpoint returning 500"}
+{"family": "service/webhook", "id": "service/webhook/0/3", "label": "service", "text": "Following up: webhook endpoint returning 500"}
+{"family": "service/webhook", "id": "service/webhook/1/0", "label": "service", "text": "integration times out calling API"}
+{"family": "service/webhook", "id": "service/webhook/1/1", "label": "service", "text": "Please help: integration times out calling API"}
+{"family": "service/webhook", "id": "service/webhook/1/2", "label": "service", "text": "Team, urgent: integration times out calling API"}
+{"family": "service/webhook", "id": "service/webhook/1/3", "label": "service", "text": "Following up: integration times out calling API"}
+{"family": "service/webhook", "id": "service/webhook/2/0", "label": "service", "text": "API callbacks stopped"}
+{"family": "service/webhook", "id": "service/webhook/2/1", "label": "service", "text": "Please help: API callbacks stopped"}
+{"family": "service/webhook", "id": "service/webhook/2/2", "label": "service", "text": "Team, urgent: API callbacks stopped"}
+{"family": "service/webhook", "id": "service/webhook/2/3", "label": "service", "text": "Following up: API callbacks stopped"}

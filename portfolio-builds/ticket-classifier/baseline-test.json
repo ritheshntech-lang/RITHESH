@@ -1,0 +1,46 @@
+{
+  "samples": 48,
+  "accuracy": 0.66667,
+  "macro_f1": 0.67619,
+  "invalid_outputs": 0,
+  "f1_by_label": {
+    "billing": 0.57143,
+    "access": 0.66667,
+    "delivery": 0.66667,
+    "service": 0.8
+  },
+  "confusion_expected_rows": {
+    "billing": {
+      "billing": 8,
+      "access": 0,
+      "delivery": 4,
+      "service": 0,
+      "invalid": 0
+    },
+    "access": {
+      "billing": 4,
+      "access": 8,
+      "delivery": 0,
+      "service": 0,
+      "invalid": 0
+    },
+    "delivery": {
+      "billing": 4,
+      "access": 0,
+      "delivery": 8,
+      "service": 0,
+      "invalid": 0
+    },
+    "service": {
+      "billing": 0,
+      "access": 4,
+      "delivery": 0,
+      "service": 8,
+      "invalid": 0
+    }
+  },
+  "method": "baseline",
+  "split": "test",
+  "dataset": "synthetic scenario-family split",
+  "model": "multinomial-naive-bayes-unit-smoothing"
+}

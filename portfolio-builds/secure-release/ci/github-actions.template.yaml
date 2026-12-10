@@ -1,0 +1,34 @@
+# Copy to .github/workflows/secure-release.yml to enable.
+name: Secure release demo checks
+on:
+  pull_request:
+    paths: ["portfolio-builds/secure-release/**", ".github/workflows/secure-release.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the offline health gate
+        working-directory: portfolio-builds/secure-release
+        run: python3 -m unittest -v
+      - name: Check the Helm chart
+        working-directory: portfolio-builds/secure-release
+        run: |
+          helm lint chart
+          helm template release-lab chart > /tmp/release-lab-render.yaml
+      - name: Build the local image only
+        working-directory: portfolio-builds/secure-release
+        run: docker build -t secure-release-demo:"$GITHUB_SHA" .
+      - name: Scan the image (fail closed)
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: secure-release-demo:${{ github.sha }}
+          format: table
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+          exit-code: "1"

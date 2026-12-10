@@ -1,0 +1,27 @@
+# Incident Triage Copilot
+
+Turn a flood of synthetic alerts into a short queue for an operator. The output groups by service and signal in a five-minute window, removes repeated IDs, attaches nearby same-service log lines by ID, and offers an allowlisted runbook suggestion only when there is evidence. It never executes remediation. This deterministic demo does not use an LLM or claim to identify root cause.
+
+## Run offline
+
+From this directory, with Python 3.10 or later and no tokens:
+
+```sh
+python triage.py
+python -m unittest -v
+python triage.py --serve
+# In another terminal:
+curl -fsS http://127.0.0.1:8085/metrics
+```
+
+The sample has two incidents and four distinct alerts. Checkout has three alerts and cites `l-101` and `l-102`; the unrelated catalog database log is excluded. The catalog latency alert has insufficient evidence, so its report asks the operator to collect more. The local HTTP server is a demo, not a production ingest or action API.
+
+## Optional integrations
+
+- **LangGraph:** install `requirements-langgraph.txt` in a virtual environment and run `python triage.py --engine langgraph`. This orchestrates the same grouping/evidence functions as two graph nodes; the default is the dependency-free path. No model provider is required.
+- **Prometheus + Grafana:** with Docker Compose and access to pull images, run `docker compose -f monitoring/compose.yaml up`. Grafana at `http://127.0.0.1:3000` provisions the Synthetic Incident Triage dashboard (standard initial local Grafana login; do not expose it). Prometheus scrapes the Python exporter; the dashboard shows report counts, not a live incident stream. After use, run `docker compose -f monitoring/compose.yaml down`.
+- Fixture timestamps are Unix seconds. Logs match only the same service and signal within five minutes of the incident boundary. Evidence is capped at three items. No external action is available even if the report is reviewed.
+
+## Verification boundary
+
+The default CLI, unit tests, and local HTTP endpoint are verifiable without infrastructure. Optional package and container paths require those runtimes; this is not a production incident-response deployment.

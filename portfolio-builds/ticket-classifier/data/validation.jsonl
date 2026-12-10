@@ -1,0 +1,48 @@
+{"family": "billing/card", "id": "billing/card/0/0", "label": "billing", "text": "card charged when checkout failed"}
+{"family": "billing/card", "id": "billing/card/0/1", "label": "billing", "text": "Please help: card charged when checkout failed"}
+{"family": "billing/card", "id": "billing/card/0/2", "label": "billing", "text": "Team, urgent: card charged when checkout failed"}
+{"family": "billing/card", "id": "billing/card/0/3", "label": "billing", "text": "Following up: card charged when checkout failed"}
+{"family": "billing/card", "id": "billing/card/1/0", "label": "billing", "text": "payment declined and balance held"}
+{"family": "billing/card", "id": "billing/card/1/1", "label": "billing", "text": "Please help: payment declined and balance held"}
+{"family": "billing/card", "id": "billing/card/1/2", "label": "billing", "text": "Team, urgent: payment declined and balance held"}
+{"family": "billing/card", "id": "billing/card/1/3", "label": "billing", "text": "Following up: payment declined and balance held"}
+{"family": "billing/card", "id": "billing/card/2/0", "label": "billing", "text": "pending card payment"}
+{"family": "billing/card", "id": "billing/card/2/1", "label": "billing", "text": "Please help: pending card payment"}
+{"family": "billing/card", "id": "billing/card/2/2", "label": "billing", "text": "Team, urgent: pending card payment"}
+{"family": "billing/card", "id": "billing/card/2/3", "label": "billing", "text": "Following up: pending card payment"}
+{"family": "access/sso", "id": "access/sso/0/0", "label": "access", "text": "company SSO loops after login"}
+{"family": "access/sso", "id": "access/sso/0/1", "label": "access", "text": "Please help: company SSO loops after login"}
+{"family": "access/sso", "id": "access/sso/0/2", "label": "access", "text": "Team, urgent: company SSO loops after login"}
+{"family": "access/sso", "id": "access/sso/0/3", "label": "access", "text": "Following up: company SSO loops after login"}
+{"family": "access/sso", "id": "access/sso/1/0", "label": "access", "text": "single sign-on redirects to itself"}
+{"family": "access/sso", "id": "access/sso/1/1", "label": "access", "text": "Please help: single sign-on redirects to itself"}
+{"family": "access/sso", "id": "access/sso/1/2", "label": "access", "text": "Team, urgent: single sign-on redirects to itself"}
+{"family": "access/sso", "id": "access/sso/1/3", "label": "access", "text": "Following up: single sign-on redirects to itself"}
+{"family": "access/sso", "id": "access/sso/2/0", "label": "access", "text": "SSO won't let the team log in"}
+{"family": "access/sso", "id": "access/sso/2/1", "label": "access", "text": "Please help: SSO won't let the team log in"}
+{"family": "access/sso", "id": "access/sso/2/2", "label": "access", "text": "Team, urgent: SSO won't let the team log in"}
+{"family": "access/sso", "id": "access/sso/2/3", "label": "access", "text": "Following up: SSO won't let the team log in"}
+{"family": "delivery/partial", "id": "delivery/partial/0/0", "label": "delivery", "text": "delivery missing one item"}
+{"family": "delivery/partial", "id": "delivery/partial/0/1", "label": "delivery", "text": "Please help: delivery missing one item"}
+{"family": "delivery/partial", "id": "delivery/partial/0/2", "label": "delivery", "text": "Team, urgent: delivery missing one item"}
+{"family": "delivery/partial", "id": "delivery/partial/0/3", "label": "delivery", "text": "Following up: delivery missing one item"}
+{"family": "delivery/partial", "id": "delivery/partial/1/0", "label": "delivery", "text": "parcel only had part of the order"}
+{"family": "delivery/partial", "id": "delivery/partial/1/1", "label": "delivery", "text": "Please help: parcel only had part of the order"}
+{"family": "delivery/partial", "id": "delivery/partial/1/2", "label": "delivery", "text": "Team, urgent: parcel only had part of the order"}
+{"family": "delivery/partial", "id": "delivery/partial/1/3", "label": "delivery", "text": "Following up: parcel only had part of the order"}
+{"family": "delivery/partial", "id": "delivery/partial/2/0", "label": "delivery", "text": "courier delivered one box instead of two"}
+{"family": "delivery/partial", "id": "delivery/partial/2/1", "label": "delivery", "text": "Please help: courier delivered one box instead of two"}
+{"family": "delivery/partial", "id": "delivery/partial/2/2", "label": "delivery", "text": "Team, urgent: courier delivered one box instead of two"}
+{"family": "delivery/partial", "id": "delivery/partial/2/3", "label": "delivery", "text": "Following up: courier delivered one box instead of two"}
+{"family": "service/save", "id": "service/save/0/0", "label": "service", "text": "dashboard refuses to save my changes"}
+{"family": "service/save", "id": "service/save/0/1", "label": "service", "text": "Please help: dashboard refuses to save my changes"}
+{"family": "service/save", "id": "service/save/0/2", "label": "service", "text": "Team, urgent: dashboard refuses to save my changes"}
+{"family": "service/save", "id": "service/save/0/3", "label": "service", "text": "Following up: dashboard refuses to save my changes"}
+{"family": "service/save", "id": "service/save/1/0", "label": "service", "text": "app crashes while saving form"}
+{"family": "service/save", "id": "service/save/1/1", "label": "service", "text": "Please help: app crashes while saving form"}
+{"family": "service/save", "id": "service/save/1/2", "label": "service", "text": "Team, urgent: app crashes while saving form"}
+{"family": "service/save", "id": "service/save/1/3", "label": "service", "text": "Following up: app crashes while saving form"}
+{"family": "service/save", "id": "service/save/2/0", "label": "service", "text": "changes do not persist in the app"}
+{"family": "service/save", "id": "service/save/2/1", "label": "service", "text": "Please help: changes do not persist in the app"}
+{"family": "service/save", "id": "service/save/2/2", "label": "service", "text": "Team, urgent: changes do not persist in the app"}
+{"family": "service/save", "id": "service/save/2/3", "label": "service", "text": "Following up: changes do not persist in the app"}

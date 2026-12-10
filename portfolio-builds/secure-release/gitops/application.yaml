@@ -1,0 +1,21 @@
+# Example for a dedicated, restricted Argo CD project. Review and adapt before applying.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: secure-release-demo
+  namespace: argocd
+spec:
+  project: secure-release-lab
+  source:
+    repoURL: https://github.com/ritheshntech-lang/RITHESH.git
+    targetRevision: main
+    path: portfolio-builds/secure-release/chart
+    helm:
+      valuesObject:
+        image:
+          repository: REPLACE_WITH_SCANNED_IMAGE_REPOSITORY
+          digest: REPLACE_WITH_SCANNED_IMAGE_DIGEST
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: secure-release-demo
+  # Manual sync. No automatic prune or self-healing enabled.

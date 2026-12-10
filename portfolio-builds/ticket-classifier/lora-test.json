@@ -1,0 +1,61 @@
+{
+  "samples": 48,
+  "accuracy": 0.875,
+  "macro_f1": 0.86667,
+  "invalid_outputs": 0,
+  "f1_by_label": {
+    "billing": 0.8,
+    "access": 0.66667,
+    "delivery": 1.0,
+    "service": 1.0
+  },
+  "confusion_expected_rows": {
+    "billing": {
+      "billing": 12,
+      "access": 0,
+      "delivery": 0,
+      "service": 0,
+      "invalid": 0
+    },
+    "access": {
+      "billing": 6,
+      "access": 6,
+      "delivery": 0,
+      "service": 0,
+      "invalid": 0
+    },
+    "delivery": {
+      "billing": 0,
+      "access": 0,
+      "delivery": 12,
+      "service": 0,
+      "invalid": 0
+    },
+    "service": {
+      "billing": 0,
+      "access": 0,
+      "delivery": 0,
+      "service": 12,
+      "invalid": 0
+    }
+  },
+  "dataset": "synthetic scenario-family split",
+  "split": "test",
+  "method": "lora",
+  "model": "distilbert/distilbert-base-uncased",
+  "model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "seed": 41,
+  "epochs": 4,
+  "train_samples": 192,
+  "validation_samples": 48,
+  "validation_selected_metric": "macro_f1",
+  "execution": {
+    "device": "CPU",
+    "python": "3.12",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "datasets": "3.5.0",
+    "accelerate": "1.6.0"
+  }
+}

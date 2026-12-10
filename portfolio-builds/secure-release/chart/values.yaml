@@ -1,0 +1,5 @@
+image:
+  repository: secure-release-demo
+  tag: local
+  digest: ""
+appReady: "1"

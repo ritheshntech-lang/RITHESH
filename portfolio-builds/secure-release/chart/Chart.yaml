@@ -1,0 +1,6 @@
+apiVersion: v2
+name: secure-release-demo
+description: A defensive, synthetic progressive delivery example
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

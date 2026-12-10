@@ -1,0 +1,8 @@
+[
+{"id":"D-101","version":"v1","method":"GET","path":"/v1/orders/{id}","summary":"Fetch an order by ID. This route is deprecated. Migrate to GET /v2/orders/{id}.","deprecated":true,"replacement":"/v2/orders/{id}","notes":"Legacy response exposes order number and status only."},
+{"id":"D-102","version":"v1","method":"POST","path":"/v1/orders","summary":"Create an order using the v1 customer ID and items schema.","deprecated":true,"replacement":"/v2/orders","notes":"Use the v2 route for idempotency support."},
+{"id":"D-201","version":"v2","method":"GET","path":"/v2/orders/{id}","summary":"Fetch one order including fulfillment state and timestamps.","deprecated":false,"replacement":null,"notes":"Order IDs are strings. Missing orders return HTTP 404."},
+{"id":"D-202","version":"v2","method":"POST","path":"/v2/orders","summary":"Create an order and return HTTP 201.","deprecated":false,"replacement":null,"notes":"Pass an Idempotency-Key header for safe retry. A reused key with a different body returns HTTP 409."},
+{"id":"D-203","version":"v2","method":"GET","path":"/v2/orders","summary":"List orders with cursor-based pagination.","deprecated":false,"replacement":null,"notes":"Send the next_cursor value as cursor on the following request. An empty next_cursor means no more pages."},
+{"id":"D-204","version":"v2","method":"GET","path":"/v2/status","summary":"Read synthetic system status.","deprecated":false,"replacement":null,"notes":"Returns component state. No customer information is included."}
+]

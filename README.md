@@ -1,6 +1,10 @@
 # Rithesh N | Portfolio
 A static portfolio for AI automation, backend integrations, and DevSecOps projects. No build step or external form service is required.
 
+## Engineering labs
+
+[Browse the eight project demos](portfolio-builds/), with setup, tests, and verification notes for each.
+
 ## Preview locally
 Run `python3 -m http.server 8000` from the repository root, then open http://localhost:8000. The résumé opens at `resume.html`; use its **Print / save as PDF** button for a PDF copy.
 

@@ -1,0 +1,10 @@
+[
+  {"id":"a-101","service":"checkout","signal":"database","kind":"alert","ts":1760000010,"synthetic":true},
+  {"id":"a-102","service":"checkout","signal":"database","kind":"alert","ts":1760000090,"synthetic":true},
+  {"id":"a-103","service":"checkout","signal":"database","kind":"alert","ts":1760000100,"synthetic":true},
+  {"id":"a-103","service":"checkout","signal":"database","kind":"alert","ts":1760000100,"synthetic":true},
+  {"id":"l-101","service":"checkout","signal":"database","kind":"log","ts":1760000005,"message":"Synthetic connection pool wait exceeded 600 ms.","synthetic":true},
+  {"id":"l-102","service":"checkout","signal":"database","kind":"log","ts":1760000030,"message":"Synthetic database health check reached its deadline.","synthetic":true},
+  {"id":"l-103","service":"catalog","signal":"database","kind":"log","ts":1760000005,"message":"Unrelated service log, must not be cited.","synthetic":true},
+  {"id":"a-201","service":"catalog","signal":"latency","kind":"alert","ts":1760000500,"synthetic":true}
+]

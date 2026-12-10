@@ -1,0 +1,48 @@
+{"family": "billing/transfer", "id": "billing/transfer/0/0", "label": "billing", "text": "bank transfer not credited"}
+{"family": "billing/transfer", "id": "billing/transfer/0/1", "label": "billing", "text": "Please help: bank transfer not credited"}
+{"family": "billing/transfer", "id": "billing/transfer/0/2", "label": "billing", "text": "Team, urgent: bank transfer not credited"}
+{"family": "billing/transfer", "id": "billing/transfer/0/3", "label": "billing", "text": "Following up: bank transfer not credited"}
+{"family": "billing/transfer", "id": "billing/transfer/1/0", "label": "billing", "text": "balance ignores my transfer"}
+{"family": "billing/transfer", "id": "billing/transfer/1/1", "label": "billing", "text": "Please help: balance ignores my transfer"}
+{"family": "billing/transfer", "id": "billing/transfer/1/2", "label": "billing", "text": "Team, urgent: balance ignores my transfer"}
+{"family": "billing/transfer", "id": "billing/transfer/1/3", "label": "billing", "text": "Following up: balance ignores my transfer"}
+{"family": "billing/transfer", "id": "billing/transfer/2/0", "label": "billing", "text": "deposit deducted but not posted"}
+{"family": "billing/transfer", "id": "billing/transfer/2/1", "label": "billing", "text": "Please help: deposit deducted but not posted"}
+{"family": "billing/transfer", "id": "billing/transfer/2/2", "label": "billing", "text": "Team, urgent: deposit deducted but not posted"}
+{"family": "billing/transfer", "id": "billing/transfer/2/3", "label": "billing", "text": "Following up: deposit deducted but not posted"}
+{"family": "access/role", "id": "access/role/0/0", "label": "access", "text": "new teammate cannot sign in"}
+{"family": "access/role", "id": "access/role/0/1", "label": "access", "text": "Please help: new teammate cannot sign in"}
+{"family": "access/role", "id": "access/role/0/2", "label": "access", "text": "Team, urgent: new teammate cannot sign in"}
+{"family": "access/role", "id": "access/role/0/3", "label": "access", "text": "Following up: new teammate cannot sign in"}
+{"family": "access/role", "id": "access/role/1/0", "label": "access", "text": "invite says I don't have a role"}
+{"family": "access/role", "id": "access/role/1/1", "label": "access", "text": "Please help: invite says I don't have a role"}
+{"family": "access/role", "id": "access/role/1/2", "label": "access", "text": "Team, urgent: invite says I don't have a role"}
+{"family": "access/role", "id": "access/role/1/3", "label": "access", "text": "Following up: invite says I don't have a role"}
+{"family": "access/role", "id": "access/role/2/0", "label": "access", "text": "add permission to sign in"}
+{"family": "access/role", "id": "access/role/2/1", "label": "access", "text": "Please help: add permission to sign in"}
+{"family": "access/role", "id": "access/role/2/2", "label": "access", "text": "Team, urgent: add permission to sign in"}
+{"family": "access/role", "id": "access/role/2/3", "label": "access", "text": "Following up: add permission to sign in"}
+{"family": "delivery/lost", "id": "delivery/lost/0/0", "label": "delivery", "text": "courier marked parcel delivered but no package"}
+{"family": "delivery/lost", "id": "delivery/lost/0/1", "label": "delivery", "text": "Please help: courier marked parcel delivered but no package"}
+{"family": "delivery/lost", "id": "delivery/lost/0/2", "label": "delivery", "text": "Team, urgent: courier marked parcel delivered but no package"}
+{"family": "delivery/lost", "id": "delivery/lost/0/3", "label": "delivery", "text": "Following up: courier marked parcel delivered but no package"}
+{"family": "delivery/lost", "id": "delivery/lost/1/0", "label": "delivery", "text": "delivery proof shows a different door"}
+{"family": "delivery/lost", "id": "delivery/lost/1/1", "label": "delivery", "text": "Please help: delivery proof shows a different door"}
+{"family": "delivery/lost", "id": "delivery/lost/1/2", "label": "delivery", "text": "Team, urgent: delivery proof shows a different door"}
+{"family": "delivery/lost", "id": "delivery/lost/1/3", "label": "delivery", "text": "Following up: delivery proof shows a different door"}
+{"family": "delivery/lost", "id": "delivery/lost/2/0", "label": "delivery", "text": "shipping notification says delivered but item absent"}
+{"family": "delivery/lost", "id": "delivery/lost/2/1", "label": "delivery", "text": "Please help: shipping notification says delivered but item absent"}
+{"family": "delivery/lost", "id": "delivery/lost/2/2", "label": "delivery", "text": "Team, urgent: shipping notification says delivered but item absent"}
+{"family": "delivery/lost", "id": "delivery/lost/2/3", "label": "delivery", "text": "Following up: shipping notification says delivered but item absent"}
+{"family": "service/status", "id": "service/status/0/0", "label": "service", "text": "application responds with server error"}
+{"family": "service/status", "id": "service/status/0/1", "label": "service", "text": "Please help: application responds with server error"}
+{"family": "service/status", "id": "service/status/0/2", "label": "service", "text": "Team, urgent: application responds with server error"}
+{"family": "service/status", "id": "service/status/0/3", "label": "service", "text": "Following up: application responds with server error"}
+{"family": "service/status", "id": "service/status/1/0", "label": "service", "text": "cannot load reports in the app"}
+{"family": "service/status", "id": "service/status/1/1", "label": "service", "text": "Please help: cannot load reports in the app"}
+{"family": "service/status", "id": "service/status/1/2", "label": "service", "text": "Team, urgent: cannot load reports in the app"}
+{"family": "service/status", "id": "service/status/1/3", "label": "service", "text": "Following up: cannot load reports in the app"}
+{"family": "service/status", "id": "service/status/2/0", "label": "service", "text": "service status says degraded"}
+{"family": "service/status", "id": "service/status/2/1", "label": "service", "text": "Please help: service status says degraded"}
+{"family": "service/status", "id": "service/status/2/2", "label": "service", "text": "Team, urgent: service status says degraded"}
+{"family": "service/status", "id": "service/status/2/3", "label": "service", "text": "Following up: service status says degraded"}

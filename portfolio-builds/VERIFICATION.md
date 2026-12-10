@@ -1,0 +1,18 @@
+# Verification notes
+
+These checks ran locally on synthetic fixtures. They do not establish customer
+impact, production readiness, security completeness, or model quality in a
+real deployment. The project sources and all sample inputs are in this folder.
+
+| Lab | Observed locally | Not established |
+|---|---|---|
+| 1. Support copilot | 8 tests; cited answers, abstention, real LangGraph branches, and six equivalent results across the local and pgvector backends. The 22-question development fixture scored 20/22 for vector and 22/22 for hybrid; both retrieved the expected document in the top three for all 17 supported questions. | Independent RAG evaluation or scalability. |
+| 2. Webhook gateway | 5 tests; local outage, restart, durable retry, and duplicate-event suppression. Demo delivered one record after two attempts; four tests also exercised a disposable PostgreSQL 16.2 database. | Production CRM behavior. |
+| 3. MCP docs | 6 tests; real MCP stdio tool discovery and calls, including a deprecated route and its cited replacement. | Live API or external MCP client integration. |
+| 4. LLM gateway | 6 tests; loopback API adapter, mock provider timeout and fallback, schema checks, and usage accounting. | Hosted model calls, actual billable costs. |
+| 5. Incident triage | 5 tests; synthetic alert grouping, matching log evidence, local metrics endpoint, and real LangGraph execution. Suggestions are review-only. | Prometheus/Grafana deployment or real incident outcomes. |
+| 6. Secure release | 2 integration tests; a local HTTP 503 blocks the candidate and a stable HTTP 200 remains available. Helm lint and template succeeded. | Container scan and cluster/GitOps deployment or rollback; the local release decision is a rehearsal. |
+| 7. Serving benchmark | 4 tests; 12/12 successful requests to the loopback mock SSE service, zero errors. | Any GPU, vLLM, or real-model latency/throughput results. |
+| 8. Ticket classifier | 6 tests; trained Naive Bayes and a pinned DistilBERT LoRA adapter on CPU. On the same 48-ticket synthetic holdout: 66.7% / 0.676 macro-F1 (baseline) versus 87.5% / 0.867 (LoRA). | Live-model prompt quality or production ticket performance. |
+
+**Suite result:** 42 passing local tests using the documented dependencies.

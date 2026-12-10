@@ -1,0 +1,78 @@
+{
+  "title": "Synthetic Incident Triage",
+  "uid": "synthetic-incident-triage",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Incidents",
+      "type": "stat",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "triage-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "triage_incidents",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Grouped alerts",
+      "type": "stat",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "triage-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "triage_grouped_alerts",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Evidence references",
+      "type": "stat",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "triage-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "triage_evidence_refs",
+          "instant": true,
+          "range": false
+        }
+      ]
+    }
+  ]
+}

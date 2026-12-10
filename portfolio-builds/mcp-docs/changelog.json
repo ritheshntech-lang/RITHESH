@@ -1,0 +1,4 @@
+[
+{"id":"C-201","version":"v2","date":"2025-02-18","text":"Added cursor pagination for order lists, idempotency for order creation, and fulfillment state for order reads. Deprecates both v1 order routes."},
+{"id":"C-101","version":"v1","date":"2024-01-12","text":"Initial order creation and single-order lookup routes."}
+]
