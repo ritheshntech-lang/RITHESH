@@ -27,6 +27,8 @@ class Page(HTMLParser):
             assert attrs.get("alt")
             assert int(attrs["width"]) > 0 and int(attrs["height"]) > 0
             self.sources.append(attrs["src"])
+        if tag == "script" and attrs.get("src"):
+            self.sources.append(attrs["src"])
         if tag == "link" and attrs.get("rel") == "stylesheet":
             self.sources.append(attrs["href"])
         if tag == "meta" and attrs.get("property"):
@@ -48,10 +50,15 @@ for name, page in pages.items():
             target = ROOT / unquote(parts.path)
             assert target.exists(), ref
             if target.is_dir():
-                assert (target / "index.html").exists(), ref
+                target = target / "index.html"
+                assert target.exists(), ref
+            if parts.fragment and target.name in pages:
+                assert parts.fragment in pages[target.name].ids, ref
 
 home = pages["index.html"]
 assert home.image_count == 1
+assert {"engineering-labs-title", "ai-toolkit", "webhook-gateway"} <= set(home.ids)
+assert "replay.js" in home.sources
 assert not any("rithesh-n" in url for url in home.links)
 assert "resume.html" in home.links
 assert home.meta["og:url"] == "https://ritheshntech-lang.github.io/RITHESH/"

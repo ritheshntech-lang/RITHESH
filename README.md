@@ -19,3 +19,20 @@ Run `python3 tests/smoke.py` to check local links, markup structure, and the ima
 ## Theme switcher
 
 The Theme menu is on the portfolio and résumé. A choice stays in the current browser, and the résumé keeps its plain print style. Run `node --test tests/theme.test.cjs` to verify switching and storage behavior.
+
+## Homepage walkthrough
+
+The Webhook Gateway replay is static and uses no API. Its timeline follows the
+synthetic SQLite demo in `portfolio-builds/webhook-gateway/demo.py`. The final
+counters and all four steps stay visible without JavaScript. Replay highlights
+the steps; Reset returns to the static result. Reduced motion skips the timeline.
+
+To refresh the journal pointer, edit the marked **Latest lab** paragraph in
+`index.html` and its adjacent verification status. Keep
+`#engineering-labs-title` and `#ai-toolkit` stable for existing links.
+
+For optional browser regression coverage, install Playwright and its Chromium
+browser in your test environment, serve the site on port 8000, then run
+`node tests/browser.cjs`. Set `PORTFOLIO_URL` if testing a different base URL.
+Set `SHOT_DIR` to an existing folder to save desktop and mobile images and an
+A4 résumé PDF. The static site itself does not require these tools.
