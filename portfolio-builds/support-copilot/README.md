@@ -35,6 +35,17 @@ Run evaluate.py on the same 22 checked-in questions (17 supported and five unsup
 
 Both modes ranked the right document first on the 17 supported questions; the difference on this fixture comes from the response gate, not improved rank. The small synthetic development fixture is not an independent or production benchmark.
 
+## Supplemental evaluation: paraphrases and near misses
+
+Run `python3 evaluate_paraphrases.py` locally. Twenty additional synthetic questions use the same ten runbooks and unchanged ranking and answer thresholds. Ten are paraphrased covered scenarios; ten are unsupported, including nearby questions whose exact answer does not appear in the runbooks. None repeats the original evaluation's wording exactly. This is a small, author-designed holdout, not production traffic or a security evaluation.
+
+| Mode | Correct citation on supported cases | Recall@3 (supported) | Unsupported handed off without a citation |
+| --- | ---: | ---: | ---: |
+| Vector | 3/10 | 9/10 | 7/10 |
+| Hybrid | 4/10 | 9/10 | 6/10 |
+
+In both modes the right runbook usually ranked in the top three, but much less often reached the final answer. For example, both handed off “The replacement Kubernetes pods never become ready for traffic” despite the readiness runbook. Hybrid gave one more correct supported answer and one more incorrect answer on unsupported inputs than vector in this sample. The runner prints every mismatch; do not lower the evidence threshold based on recall alone. Keep this set frozen when tuning and verify on separately labeled new questions.
+
 ## LangGraph and pgvector, optional
 
     python -m pip install -r requirements-optional.txt
