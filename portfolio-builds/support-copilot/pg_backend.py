@@ -9,8 +9,13 @@ def literal(values):
 
 
 class PgVectors:
-    def __init__(self, dsn):
+    def __init__(self, dsn, allowed_ids=None):
         self.dsn = dsn
+        self.allowed_ids = tuple(d["id"] for d in CORPUS) if allowed_ids is None else tuple(allowed_ids)
+        if not self.allowed_ids or len(set(self.allowed_ids)) != len(self.allowed_ids):
+            raise ValueError("pgvector scope must contain unique document IDs")
+        if not set(self.allowed_ids) <= {d["id"] for d in CORPUS}:
+            raise ValueError("unknown pgvector document ID")
 
     def connect(self):
         import psycopg
@@ -30,10 +35,10 @@ class PgVectors:
         with closing(self.connect()) as conn, conn.cursor() as cur:
             cur.execute(
                 "SELECT id, 1 - (embedding <=> %s::vector) FROM portfolio_support_vectors WHERE id = ANY(%s)",
-                (literal(embedding), [d["id"] for d in CORPUS]),
+                (literal(embedding), list(self.allowed_ids)),
             )
             result = dict(cur.fetchall())
-        if len(result) != len(CORPUS):
+        if set(result) != set(self.allowed_ids):
             raise RuntimeError("pgvector corpus is incomplete; seed the demo database")
         return result
 

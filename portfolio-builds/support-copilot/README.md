@@ -14,11 +14,28 @@ The first answer cites RB-02; the second returns a handoff with no citations. Ha
 ## HTTP API, optional
 
     python -m pip install -r requirements.txt
-    python -m uvicorn api:app --host 127.0.0.1 --port 8010
+    COPILOT_FIXTURE_PRINCIPAL=alpha-platform python -m uvicorn api:app --host 127.0.0.1 --port 8010
 
     curl -sS http://127.0.0.1:8010/ask -H 'Content-Type: application/json' -d '{"question":"database connection pool timeout","mode":"hybrid"}'
 
-Leave this unauthenticated demo on localhost. It reads a checked-in corpus; there is no tenant isolation.
+The server operator selects one fictional workspace/team identity at startup. The request cannot choose or override it. An unset or unknown fixture principal is denied with HTTP 403. The scope filters the corpus before vector and lexical search; citations and returned passages can only come from that permitted corpus.
+
+| Fixture principal | Permitted runbooks |
+| --- | --- |
+| alpha-support | RB-01, RB-02, RB-06, RB-07 |
+| alpha-platform | RB-03, RB-04, RB-08, RB-09, RB-10 |
+| beta-support | RB-05 |
+
+This is **not authentication or production tenant isolation**. Anyone with access to the running localhost process can use its selected fixture, and all fictional runbooks remain visible in this public repository. Do not run it publicly or store real data here. Production requires authenticated identities, trusted authorization, database-level enforcement and operational review.
+
+Run the HTTP boundary and query construction tests locally:
+
+    python -m pip install -r requirements-test.txt
+    python -m unittest discover -s tests -v
+
+They check permitted exact evidence, denied/missing scope, attempted request override, same-team/different-workspace and same-workspace/different-team boundaries, and all 42 frozen questions across three scopes and two retrieval modes (252 HTTP responses). This is a synthetic isolation fixture, not a scoped answer-accuracy benchmark. Pgvector SQL parameter restriction is tested with a mock connection; no live scoped database measurement is implied.
+
+The standard CLI and both evaluation scripts still use the original unscoped synthetic corpus and unchanged thresholds.
 
 ## Retrieval and evaluation
 
@@ -53,6 +70,6 @@ In both modes the right runbook usually ranked in the top three, but much less o
 
 The LangGraph adapter executes the same retrieve → conditional answer or handoff state graph. Set COPILOT_LANGGRAPH=1 to enable the graph through HTTP.
 
-For pgvector, set COPILOT_PG_DSN (outside source control) to a disposable Postgres database you own, with pgvector installed and permission to create the extension and a demo table. Run python pg_backend.py to seed the ten fictional vectors, then start the FastAPI entry point with COPILOT_PG_DSN set. It queries Postgres for similarity but uses the same local text and retrieval gate. The standard CLI and evaluation do not need a database. An isolated smoke run verified PostgreSQL 16.2 / pgvector 0.6.2 seeding and six results matching the local backend across both retrieval modes.
+For pgvector, set COPILOT_PG_DSN (outside source control) to a disposable Postgres database you own, with pgvector installed and permission to create the extension and a demo table. Run python pg_backend.py to seed the ten fictional vectors, then start the FastAPI entry point with COPILOT_PG_DSN set. With a configured fixture identity, HTTP queries Postgres only for the allowed document IDs and then uses the same scoped local text and retrieval gate. The standard CLI and evaluation do not need a database. An earlier isolated unscoped smoke run verified PostgreSQL 16.2 / pgvector 0.6.2 seeding and six results matching the local backend across both retrieval modes. The scoped query construction is mock-tested; the scoped live database path has not been reverified.
 
 Extractive output makes citation checks easy but cannot synthesize multiple runbooks. Feature hashing is cheap and reproducible but weak on unfamiliar wording. Production use would require validated source access, unseen eval questions, and an operational review queue.
