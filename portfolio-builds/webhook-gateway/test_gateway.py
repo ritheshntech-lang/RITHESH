@@ -52,6 +52,29 @@ class GatewayTest(unittest.TestCase):
                 "x-webhook-timestamp":"1000","x-webhook-signature":signature("test-only","1000",payload)})
             self.assertEqual(result.status_code,code)
 
+    def test_timeout_after_crm_commit_retries_without_duplicate(self):
+        baseline = self.store.crm_count()
+        self.assertEqual(self.post().json()["status"], "accepted")
+        deliveries = []
+
+        def lose_first_response(eid, body):
+            deliveries.append((eid, body))
+            self.store.write_mock_crm(eid, body)
+            if len(deliveries) == 1:
+                raise TimeoutError("synthetic response lost after commit")
+
+        self.assertEqual(work_once(self.store, lose_first_response, 1000), "retry")
+        self.assertEqual(self.store.status(self.id), {"status": "queued", "attempts": 1})
+        self.assertEqual(self.store.crm_count(), baseline + 1)
+        self.assertEqual(work_once(self.store, lose_first_response, 1001), "idle")
+        self.assertEqual(len(deliveries), 1)
+        self.assertEqual(work_once(self.store, lose_first_response, 1002), "delivered")
+        self.assertEqual(self.store.status(self.id), {"status": "delivered", "attempts": 2})
+        self.assertEqual(self.store.crm_count(), baseline + 1)
+        self.assertEqual(len(deliveries), 2)
+        self.assertEqual(deliveries[0], deliveries[1])
+        self.assertEqual(deliveries[0][0], self.id)
+
     def test_bounded_dead_letter(self):
         self.post()
         def outage(*_): raise OSError("offline")
