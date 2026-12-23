@@ -3,13 +3,23 @@ import asyncio
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 import json
+import logging
 import os
 from time import perf_counter
 from typing import Awaitable, Callable, Literal
+from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+request_log = logging.getLogger("llm_gateway.requests")
+
+class SafeValidationError(BaseModel):
+    error: Literal["Invalid request"]
+    request_id: str
 
 class Query(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -176,7 +186,39 @@ def create_app(providers=None, total_timeout=None, attempt_timeout=None):
         attempt_timeout = 0.04 if mock else 1.5
     app = FastAPI(title="LLM Gateway with Fallbacks")
 
-    @app.post("/classify")
+    @app.middleware("http")
+    async def classify_event(request: Request, call_next):
+        if request.method != "POST" or request.url.path != "/classify":
+            return await call_next(request)
+        started = perf_counter()
+        request_id = str(uuid4())
+        request.state.classify_id = request_id
+        try:
+            response = await call_next(request)
+        except Exception:
+            # Boundary: do not return or log an unexpected exception or its
+            # traceback, which could contain provider or request data.
+            response = JSONResponse(status_code=500, content={
+                "error": "Internal error", "request_id": request_id,
+            })
+        response.headers["X-Request-ID"] = request_id
+        request_log.info("%s", json.dumps({
+            "event": "classify_request",
+            "request_id": request_id,
+            "status": response.status_code,
+            "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+        }))
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, _exc: RequestValidationError):
+        # FastAPI's default validation errors may include rejected input.
+        request_id = getattr(request.state, "classify_id", None) or str(uuid4())
+        return JSONResponse(status_code=422, content={
+            "error": "Invalid request", "request_id": request_id,
+        }, headers={"X-Request-ID": request_id})
+
+    @app.post("/classify", responses={422: {"model": SafeValidationError, "description": "Invalid request"}})
     async def classify(query: Query):
         try:
             return await route(query.message, providers, total_timeout=total_timeout, attempt_timeout=attempt_timeout)

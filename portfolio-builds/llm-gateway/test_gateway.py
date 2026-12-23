@@ -1,12 +1,83 @@
+import json
 import unittest
+from uuid import UUID
 
 from fastapi.testclient import TestClient
 import httpx
-from gateway import create_app, compatible_provider, mock_provider
+from gateway import Provider, Result, create_app, compatible_provider, mock_provider
 
 class GatewayTest(unittest.TestCase):
     def request(self,*providers, total=1, attempt=0.03):
         return TestClient(create_app(providers,total,attempt)).post("/classify",json={"message":"Invoice question"})
+    def event_rows(self, logs):
+        events = []
+        for record in logs.records:
+            self.assertIsNone(record.exc_info)
+            self.assertIsNone(record.stack_info)
+            event = json.loads(record.getMessage())
+            self.assertEqual(set(event), {"event", "request_id", "status", "elapsed_ms"})
+            self.assertEqual(event["event"], "classify_request")
+            self.assertGreaterEqual(event["elapsed_ms"], 0)
+            self.assertEqual(UUID(event["request_id"]).version, 4)
+            events.append(event)
+        return events
+
+    def test_invalid_payloads_return_generic_correlated_errors_without_upstream(self):
+        calls = []
+        async def complete(message):
+            calls.append(message)
+            return Result('{"summary":"not called","category":"general"}', None)
+        client = TestClient(create_app([Provider("test", complete)]))
+        extra_marker = "SYNTHETIC_PRIVATE_INPUT_418"
+        malformed_marker = "SYNTHETIC_MALFORMED_INPUT_429"
+        key_marker = "SYNTHETIC_SECRET_BEARER_451"
+        spoofed_id = "SYNTHETIC_CLIENT_ID_470"
+        headers = {"Authorization": "Bearer " + key_marker, "X-Request-ID": spoofed_id,
+                   "Content-Type": "application/json"}
+        with self.assertLogs("llm_gateway.requests", level="INFO") as logs:
+            responses = [
+                client.post("/classify", json={"message": "valid", "extra": extra_marker}, headers=headers),
+                client.post("/classify", content=('{"message":"' + malformed_marker).encode(), headers=headers),
+            ]
+        self.assertEqual(calls, [])
+        events = self.event_rows(logs)
+        self.assertEqual(len(events), 2)
+        self.assertNotEqual(events[0]["request_id"], events[1]["request_id"])
+        for response, event in zip(responses, events):
+            self.assertEqual(response.status_code, 422)
+            self.assertEqual(event["status"], 422)
+            self.assertEqual(response.headers["X-Request-ID"], event["request_id"])
+            self.assertEqual(response.json(), {"error": "Invalid request", "request_id": event["request_id"]})
+        combined = " ".join(logs.output + [response.text for response in responses])
+        for marker in (extra_marker, malformed_marker, key_marker, spoofed_id, "extra_forbidden", "json_invalid", "Traceback"):
+            self.assertNotIn(marker, combined)
+
+    def test_provider_content_not_logged_even_when_valid_summary_is_returned(self):
+        marker = "SYNTHETIC_PROVIDER_CONTENT_482"
+        async def invalid(_):
+            return Result(json.dumps({"summary": marker, "category": "invalid"}), None)
+        async def valid(_):
+            return Result(json.dumps({"summary": marker, "category": "general"}), None)
+        with self.assertLogs("llm_gateway.requests", level="INFO") as logs:
+            response = self.request(Provider("bad", invalid), Provider("good", valid))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"]["summary"], marker)
+        self.assertTrue(response.json()["fallback_used"])
+        self.assertNotIn(marker, " ".join(logs.output))
+        self.assertEqual(self.event_rows(logs)[0]["status"], 200)
+
+    def test_unexpected_exception_not_returned_or_logged(self):
+        marker = "SYNTHETIC_EXCEPTION_WITH_KEY_486"
+        async def crash(_):
+            raise RuntimeError(marker)
+        with self.assertLogs("llm_gateway.requests", level="INFO") as logs:
+            response = self.request(Provider("unexpected", crash))
+        self.assertEqual(response.status_code, 500)
+        events = self.event_rows(logs)
+        self.assertEqual(response.json(), {"error": "Internal error", "request_id": events[0]["request_id"]})
+        self.assertNotIn(marker, response.text + " ".join(logs.output))
+        self.assertNotIn("Traceback", " ".join(logs.output))
+
     def test_timeout_and_fallback_with_no_guessed_cost(self):
         response = self.request(mock_provider("mock-primary","timeout"),mock_provider("mock-secondary","ok"))
         self.assertEqual(response.status_code,200)
