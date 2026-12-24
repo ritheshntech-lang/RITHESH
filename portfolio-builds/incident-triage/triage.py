@@ -13,28 +13,61 @@ ROOT = Path(__file__).resolve().parent
 WINDOW = 300
 
 
+class InvalidBatch(ValueError):
+    """A synthetic telemetry batch failed validation."""
+
+
+def _unique_json_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise InvalidBatch("Invalid synthetic telemetry batch.")
+        obj[key] = value
+    return obj
+
+
 def load_events(path):
-    with Path(path).open() as f:
-        return json.load(f)
+    with Path(path).open(encoding="utf-8") as f:
+        return json.load(f, object_pairs_hook=_unique_json_object)
+
+
+def validate_events(events):
+    """Check the whole batch before grouping or citing any record."""
+    if not isinstance(events, list):
+        raise InvalidBatch("Expected a list of synthetic events.")
+    unique = {}
+    for event in events:
+        if (not isinstance(event, dict)
+                or event.get("synthetic") is not True
+                or event.get("kind") not in ("alert", "log")
+                or type(event.get("ts")) is not int
+                or any(not isinstance(event.get(k), str) or not event[k].strip()
+                       for k in ("id", "service", "signal"))
+                or (event["kind"] == "log"
+                    and (not isinstance(event.get("message"), str) or not event["message"].strip()))):
+            raise InvalidBatch("Invalid synthetic telemetry event.")
+        try:
+            # JSON comparison distinguishes, for example, true from 1 in metadata.
+            canonical = json.dumps(event, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        except (TypeError, ValueError, RecursionError) as exc:
+            raise InvalidBatch("Invalid synthetic telemetry event.") from exc
+        old = unique.get(event["id"])
+        if old is not None and old[0] != canonical:
+            raise InvalidBatch("Conflicting synthetic telemetry event IDs.")
+        unique.setdefault(event["id"], (canonical, event))
+    return sorted((event for _, event in unique.values()), key=lambda e: (e["ts"], e["id"]))
 
 
 def sessionize(state):
     """Group matching alerts within 5 minutes of the first alert in a burst."""
     by_key = defaultdict(list)
-    seen = set()
     for event in state["events"]:
-        if not event["synthetic"]:
-            raise ValueError("this demo only accepts synthetic events")
-        if event["id"] in seen:
-            continue
-        seen.add(event["id"])
         if event["kind"] != "alert":
             continue
         key = (event["service"], event["signal"])
         by_key[key].append(event)
     incidents = []
     for key, alerts in sorted(by_key.items()):
-        alerts.sort(key=lambda e: e["ts"])
         groups = []
         for event in alerts:
             if not groups or event["ts"] - groups[-1][0]["ts"] > WINDOW:
@@ -49,12 +82,12 @@ def sessionize(state):
 def attach_evidence(state):
     results = []
     for item in state["incidents"]:
-        matching = {e["id"]: e for e in state["events"]
+        matching = [e for e in state["events"]
                     if e["kind"] == "log" and e["service"] == item["service"]
                     and e["signal"] == item["signal"]
-                    and item["opened_at"] - WINDOW <= e["ts"] <= item["last_alert_at"] + WINDOW}
+                    and item["opened_at"] - WINDOW <= e["ts"] <= item["last_alert_at"] + WINDOW]
         evidence = [{"id": e["id"], "message": e["message"], "ts": e["ts"]}
-                    for e in sorted(matching.values(), key=lambda e: (abs(item["opened_at"] - e["ts"]), e["id"]))[:3]]
+                    for e in sorted(matching, key=lambda e: (abs(item["opened_at"] - e["ts"]), e["ts"], e["id"]))[:3]]
         runbook = RUNBOOKS.get(item["signal"])
         results.append({**item, "evidence": evidence,
                         "runbook_id": runbook[0] if runbook and evidence else None,
@@ -64,6 +97,7 @@ def attach_evidence(state):
 
 
 def run(events, engine="offline"):
+    events = validate_events(events)
     if engine == "offline":
         state = {"events": events}
         state.update(sessionize(state))
@@ -121,7 +155,12 @@ def main():
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8085)
     opts = parser.parse_args()
-    report = run(load_events(opts.input), opts.engine)
+    try:
+        report = run(load_events(opts.input), opts.engine)
+    except InvalidBatch as exc:
+        parser.exit(2, f"{exc}\n")
+    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError):
+        parser.exit(2, "Could not read a valid synthetic telemetry JSON file.\n")
     if opts.serve:
         serve(report, opts.host, opts.port)
     else:

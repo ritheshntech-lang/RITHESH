@@ -1,6 +1,6 @@
 # Incident Triage Copilot
 
-Turn a flood of synthetic alerts into a short queue for an operator. The output groups by service and signal in a five-minute window, removes repeated IDs, attaches nearby same-service log lines by ID, and offers an allowlisted runbook suggestion only when there is evidence. It never executes remediation. This deterministic demo does not use an LLM or claim to identify root cause.
+Turn a flood of synthetic alerts into a short queue for an operator. The output groups by service and signal in a five-minute window, collapses exact duplicate records, attaches nearby same-service log lines by ID, and offers an allowlisted runbook suggestion only when there is evidence. It never executes remediation. This deterministic demo does not use an LLM or claim to identify root cause.
 
 ## Run offline
 
@@ -15,6 +15,10 @@ curl -fsS http://127.0.0.1:8085/metrics
 ```
 
 The sample has two incidents and four distinct alerts. Checkout has three alerts and cites `l-101` and `l-102`; the unrelated catalog database log is excluded. The catalog latency alert has insufficient evidence, so its report asks the operator to collect more. The local HTTP server is a demo, not a production ingest or action API.
+
+## Input integrity
+
+The input must be a JSON array of synthetic objects. Each event needs a nonblank string `id`, `service`, and `signal`; `kind` must be `alert` or `log`; `ts` must be an integer Unix timestamp (not a Boolean); and `synthetic` must be JSON `true`. Logs must have a nonblank `message`. Extra JSON fields are permitted and count toward record identity. Matching IDs must have identical JSON content (ignoring object key order). A conflicting ID, duplicate JSON object key, or invalid record rejects the whole batch before any report or HTTP server is started. The CLI exits 2 with a generic message, without printing input values. Alerts sort by time then ID; evidence ranks by proximity to the first alert, then by time and ID.
 
 ## Optional integrations
 
