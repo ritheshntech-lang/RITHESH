@@ -20,6 +20,21 @@ The sample has two incidents and four distinct alerts. Checkout has three alerts
 
 The input must be a JSON array of synthetic objects. Each event needs a nonblank string `id`, `service`, and `signal`; `kind` must be `alert` or `log`; `ts` must be an integer Unix timestamp (not a Boolean); and `synthetic` must be JSON `true`. Logs must have a nonblank `message`. Extra JSON fields are permitted and count toward record identity. Matching IDs must have identical JSON content (ignoring object key order). A conflicting ID, duplicate JSON object key, or invalid record rejects the whole batch before any report or HTTP server is started. The CLI exits 2 with a generic message, without printing input values. Alerts sort by time then ID; evidence ranks by proximity to the first alert, then by time and ID.
 
+## Persistent review budget (separate local exercise)
+
+The standard-library SQLite demo records a synthetic diagnostic review only; it cannot perform remediation. Run:
+
+```sh
+python -B review_budget.py
+python -B -m unittest -v
+```
+
+The CLI uses a temporary on-disk SQLite file, a fixed fixture clock, and two connections opened sequentially. It establishes one immutable slot for a stable run ID, records an approved review, reopens the same database and returns the original receipt, then rejects a different request because the slot is used. Replays of an already recorded exact request return the original receipt even after expiry: no new operation or budget charge occurs. Fresh requests require matching unexpired approval; `now >= expires` is expired. The allowlisted action is `record_diagnostic_review`; approval binds run ID, request ID, action, target, expiry. Run budgets are integers 0–100; timestamps are nonnegative signed 64-bit integers, not Booleans. Identifier strings use a constrained ASCII token format.
+
+SQLite uses `BEGIN IMMEDIATE`, uniqueness and foreign keys; an accepted receipt is the only budget charge. A conflicting approval, altered target, unknown run, invalid request, expired approval, or exhausted budget is rejected. The trusted fixture operator methods are not production authentication; the DB owner can alter the database. No live provider, LangGraph persistence integration, or network action is part of this extension.
+
+**Observed 2026-12-25:** all 19 lab tests passed (9 new, 10 preceding), including two separate connections competing for the final slot, restart replay, approval rejection, and injected write rollback without leaking internal error text. The CLI reported `same_receipt_after_restart: true`, `receipt_count: 1`, budget exhaustion, and `remediation_executed: false`. The original triage CLI still reported 2 incidents, 4 unique alerts, 2 citations. The entire eight-lab suite was not rerun.
+
 ## Optional integrations
 
 - **LangGraph:** install `requirements-langgraph.txt` in a virtual environment and run `python triage.py --engine langgraph`. This orchestrates the same grouping/evidence functions as two graph nodes; the default is the dependency-free path. No model provider is required.
