@@ -36,3 +36,28 @@ Observed on a temporary SQLite gateway through signed HTTP intake and the worker
 The logical cut and counter epoch are asserted by the fixture caller: the schema does not retain historical state transitions, infer counter resets, or query a historical cohort, and this module does not demonstrate actual loss in a live collector. Do not compare unrelated windows, sampled traces or lifetime counters to a current pending gauge. A matched count can hide offsetting omissions or duplicate signals; investigate persistent differences against durable job history and separate exporter monitoring. The diagnostic returns counts and category deltas, never job IDs or event payloads. Keep it internal; there is no new HTTP endpoint. Live PostgreSQL and OpenTelemetry integration remain unverified for this extension.
 
 Reference: [OpenTelemetry: detecting missing telemetry](https://opentelemetry.io/docs/concepts/instrumentation/telemetry-completeness/).
+
+## Offline sender outbox rehearsal (Dec 28, 2026)
+
+A field app can save a fictional entry before network access is available. A local SQLite outbox keeps the immutable event ID and canonical payload; one sender explicitly attempts a signed HTTP request after reconnecting. A failed or ambiguous response leaves the entry pending even when the gateway has already stored it.
+
+```mermaid
+flowchart LR
+    A[Offline capture] --> B[(Sender SQLite outbox)]
+    B -->|same ID and body; fresh signature| C[Gateway HTTP intake]
+    C --> D[(Gateway events)]
+    D --> E[Worker]
+    E --> F[(Synthetic CRM)]
+    C -->|202 accepted or duplicate for same ID| B
+```
+
+```sh
+python -m unittest -v test_outbox
+python -m unittest -v
+```
+
+Observed: a separate capture process exits before networking. The restarted sender has one pending entry and zero attempts. On attempt one the real local FastAPI intake stores the event, but a fixture discards the response; the worker delivers to the synthetic CRM. The reopened sender retries the same ID and exact bytes with a fresh signature after 301 synthetic seconds. The gateway returns duplicate; the sender reaches acknowledged with two attempts, and the mock CRM has one row. A changed payload with the same ID conflicts locally or at the gateway. A wrong ID, invalid status, malformed JSON, non-202 response or transport error does not acknowledge the row. Six new tests and sixteen existing tests pass locally.
+
+**Acknowledged means accepted at the gateway, not delivered to the CRM.** The separate worker owns actual delivery; an explicit test verifies that CRM count can still be zero after acknowledgment. Attempt counts represent started attempts, not guaranteed network sends. The sample is single-sender and explicitly polled, with no retry scheduler, multi-process leases, mobile UI, encryption-at-rest or real device/network verification. A real system needs retry/backoff and quarantine policies, bounded retention, encrypted storage for sensitive data, authenticated server responses and a separate delivery-status contract. This is a synthetic local lab, not production or exactly-once transport proof.
+
+References: [SQLite transactions](https://www.sqlite.org/lang_transaction.html), [UPSERT](https://www.sqlite.org/lang_upsert.html).
