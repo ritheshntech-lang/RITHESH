@@ -90,3 +90,54 @@ client integration was tested. The pinned MCP 1.x dependency was not upgraded.
 Reference: [MCP reference servers v2.10.0 release notes](https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0)
 for the general lesson of binding legacy HTTP sessions to their initializing
 principal, not a claim that this separate rehearsal reproduces that patch.
+
+## Task-scoped ticket permission rehearsal (local, synthetic)
+
+A separate standard-library fixture demonstrates a narrower permission than a
+session: an already-trusted caller binds the principal and task, and the model
+can propose only a tool name and its arguments. For task `summarize-101`, Alice
+may read the summary of fictional ticket 101. The task does not grant an update
+or access to ticket 102. A fixed, read-only dispatch replaces arbitrary
+tool execution.
+
+```mermaid
+flowchart LR
+  A[Trusted principal and selected task] --> P[Task owner and grant]
+  B[Proposed tool and arguments] --> P
+  P --> S[Allowlisted read and exact ticket ID]
+  S -->|Allowed| R[Mock summary lookup]
+  R --> V[Validate returned shape and ID]
+  V --> O[Summary only]
+  P -->|Denied| D[Generic failure before invocation]
+  S -->|Denied or invalid| D
+  V -->|Unexpected response| F[Generic lookup failure]
+```
+
+Run from this directory:
+
+```sh
+python task_policy.py
+python -m unittest discover -s tests -v
+```
+
+| Demo case | Expected | Observed locally |
+| --- | --- | --- |
+| Alice, summarize-101, summary of ticket 101 | Read allowed | Exact ID and summary |
+| Update ticket 101, unknown tool, no allowed tool | Denied | No invocation |
+| Ticket 102, wrong identity or unknown task | Denied | No invocation |
+| Ticket ID passed as string | Invalid | No invocation |
+| End of all eight demo calls | One read, zero writes, unchanged tickets | 1 read, 0 writes, unchanged |
+
+The 15 new tests also cover attempted caller/task injection, booleans and
+oversized IDs, repeated denials, copied grant configuration, an overbroad
+grant that still cannot allow writes, and unexpected downstream fields,
+resource IDs or exceptions. On 29 Dec 2026, 32 offline tests passed (15 new,
+17 prior), plus the original real MCP stdio discovery/read test against the
+unchanged server and catalog. Total: 33 passing tests. The new fixture performs
+no actual ticket or MCP calls, does not issue tokens, and does not implement
+production authentication, task lifecycle, consent, expiry, revocation,
+concurrency, authorization for the original server, or a durable audit log.
+
+The write canary is deliberately not wired into the policy. This proves only
+that the tested local entry point does not invoke writes or alter the fixture,
+not that an arbitrary integration or live backend has no side effects.
