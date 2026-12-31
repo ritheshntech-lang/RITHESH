@@ -93,7 +93,7 @@ async function validateContrast(page) {
     await page.keyboard.press('Enter');
     assert.ok(await page.locator('#applied-ai-title').isVisible());
     await picker.selectOption('original');
-    await page.getByRole('link',{name:'View projects'}).click();
+    await page.getByRole('link',{name:'Explore my work'}).click();
     assert.equal(new URL(page.url()).hash,'#projects');
     await page.goto(new URL('#engineering-labs-title',home).href);
     assert.ok(await page.getByRole('link',{name:/Latest lab:/}).isVisible());

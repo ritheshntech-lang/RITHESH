@@ -79,6 +79,18 @@ for project in registry["projects"]:
 assert {"about","experience","roles","skills","journey","research","contact","education-training"} <= set(home.ids)
 assert "cinematic.js" in {urlsplit(x).path for x in home.sources}
 assert (ROOT / "rithesh-hero.webp").stat().st_size < 120_000
+for name, max_bytes in (("rithesh-hero-cutout.webp", 55_000), ("rithesh-hero-cutout-small.webp", 30_000)):
+    content = (ROOT / name).read_bytes()
+    assert len(content) < max_bytes and content[:4] == b"RIFF" and content[8:12] == b"WEBP"
+    pos, has_alpha = 12, False
+    while pos + 8 <= len(content):
+        chunk, size = content[pos:pos+4], int.from_bytes(content[pos+4:pos+8], "little")
+        has_alpha |= chunk == b"ALPH" or (chunk == b"VP8X" and bool(content[pos+8] & 0x10))
+        pos += 8 + size + size % 2
+    assert has_alpha, name
+assert "rithesh-hero-cutout-small.webp 220w" in markup
+assert "rithesh-hero-cutout.webp 311w" in markup
+assert 'fetchpriority="high"' in markup
 assert (ROOT / "sitemap.xml").is_file()
 assert (ROOT / "robots.txt").is_file()
 print("PASS: portfolio and résumé HTML, local links, section anchors, social image, and portrait budget")

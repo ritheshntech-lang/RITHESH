@@ -66,3 +66,16 @@ limitations; update existing project cards instead of cloning them, maintain the
 journal pointer and rebuild/check only affected sections. Do not expose private
 repository/customer material. Review links, screenshot mobile/desktop and check
 accessibility each Sunday. Do not redesign daily.
+
+### Unframed hero refinement
+
+The homepage now uses two alpha WebP derivatives of the existing
+`Rithesh_portfolio.jpeg`, not a regenerated portrait. Local segmentation and
+alpha matting isolate the subject; a waist-up crop avoids an unsupported seated
+composition, and a CSS-only lower fade integrates the torso into each theme.
+The original photograph, room portrait used in the contact section, social image,
+résumé, project registry, and all sections after the hero are unchanged.
+The image loads at high priority with explicit dimensions and responsive sizes.
+The name remains real heading text; the decorative lights and portrait fade
+honor system or stored reduced-motion preferences. Retain this unframed
+composition when making subsequent content updates.

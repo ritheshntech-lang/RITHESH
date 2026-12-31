@@ -40,9 +40,9 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width":w,"height":h})
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(90)
-        metrics=page.evaluate("""() => ({overflow:document.documentElement.scrollWidth>innerWidth+1, img:document.querySelector('.portrait img').complete&&document.querySelector('.portrait img').naturalWidth>0, title:document.querySelector('h1').getBoundingClientRect().width, CTA: [...document.querySelectorAll('.hero-copy .button')].every(a=>{let r=a.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth+1}), broken:[...document.querySelectorAll('img')].filter(i=>i.complete&&!i.naturalWidth).length})""")
+        metrics=page.evaluate("""() => ({overflow:document.documentElement.scrollWidth>innerWidth+1, img:document.querySelector('.portrait img').complete&&document.querySelector('.portrait img').naturalWidth>0, title:document.querySelector('h1').getBoundingClientRect().width, titleFits:(()=>{let r=document.querySelector('h1').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1})(), unframed:getComputedStyle(document.querySelector('.portrait')).borderRadius==='0px'&&getComputedStyle(document.querySelector('.portrait img')).borderRadius==='0px', CTA: [...document.querySelectorAll('.hero-copy .button')].every(a=>{let r=a.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth+1}), broken:[...document.querySelectorAll('img')].filter(i=>i.complete&&!i.naturalWidth).length})""")
         assert not metrics["overflow"],(w,h,theme,metrics)
-        assert metrics["img"] and metrics["CTA"] and not metrics["broken"],(w,h,theme,metrics)
+        assert metrics["img"] and metrics["CTA"] and metrics["titleFits"] and metrics["unframed"] and not metrics["broken"],(w,h,theme,metrics)
         return metrics
     for w in widths:
         h=844 if w<600 else 900
@@ -108,7 +108,7 @@ with sync_playwright() as pw:
         page.locator('#'+section).screenshot(path=str(SHOTS/f"section-{section}.png"),animations="disabled")
     for w,h in [(1366,900),(390,844)]:
         page.set_viewport_size({"width":w,"height":h});page.goto(BASE,wait_until="load");page.wait_for_timeout(650)
-        metrics=page.evaluate("""() => ({...window.__timing,domContentLoaded:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,load:performance.getEntriesByType('navigation')[0].loadEventEnd})""");report["localTiming"].append({"width":w,**metrics})
+        metrics=page.evaluate("""() => ({...window.__timing,domContentLoaded:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,load:performance.getEntriesByType('navigation')[0].loadEventEnd})""");report["localTiming"].append({"width":w,**metrics});assert metrics["cls"] < .1,(w,metrics)
     nojs=browser.new_context(java_script_enabled=False,viewport={"width":390,"height":844})
     fallback=nojs.new_page();fallback.goto(BASE);assert fallback.locator("#projects").is_visible() and fallback.locator("[data-page]").count()==4 and fallback.locator("[data-page]:visible").count()==4
     report["interactionChecks"].append("no-JavaScript content and journey fallback")
