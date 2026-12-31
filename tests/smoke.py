@@ -60,7 +60,7 @@ for name, page in pages.items():
 home = pages["index.html"]
 assert home.image_count == 2
 assert {"engineering-labs-title", "ai-toolkit", "webhook-gateway"} <= set(home.ids)
-assert "replay.js" in home.sources
+assert "replay.js" in {urlsplit(x).path for x in home.sources}
 assert not any("rithesh-n" in url for url in home.links)
 assert "resume.html" in home.links
 assert home.meta["og:url"] == "https://ritheshntech-lang.github.io/RITHESH/"
@@ -77,7 +77,7 @@ for project in registry["projects"]:
     assert project["id"] in home.ids
     assert (ROOT / "portfolio-builds" / project["path"] / "README.md").is_file()
 assert {"about","experience","roles","skills","journey","research","contact","education-training"} <= set(home.ids)
-assert "cinematic.js" in home.sources
+assert "cinematic.js" in {urlsplit(x).path for x in home.sources}
 assert (ROOT / "rithesh-hero.webp").stat().st_size < 120_000
 assert (ROOT / "sitemap.xml").is_file()
 assert (ROOT / "robots.txt").is_file()
