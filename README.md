@@ -69,10 +69,10 @@ accessibility each Sunday. Do not redesign daily.
 
 ### Unframed hero refinement
 
-The homepage now uses two alpha WebP derivatives of the existing
-`Rithesh_portfolio.jpeg`, not a regenerated portrait. Local segmentation and
-alpha matting isolate the subject; a waist-up crop avoids an unsupported seated
-composition, and a CSS-only lower fade integrates the torso into each theme.
+The homepage uses two responsive alpha WebP derivatives of the newer
+owner-supplied portrait approved on 31 December. Local segmentation and alpha
+matting refine the supplied purple-lit silhouette without regenerating the face;
+a waist-up crop and CSS-only lower fade integrate the torso into each theme.
 The original photograph, room portrait used in the contact section, social image,
 résumé, project registry, and all sections after the hero are unchanged.
 The image loads at high priority with explicit dimensions and responsive sizes.
