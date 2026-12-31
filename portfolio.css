@@ -135,3 +135,8 @@ details>p{margin-top:.2rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{:root,:root[data-theme]{color-scheme:light}@page{size:A4;margin:13mm}.resume-page{background:#fff;color:#111;font:10.5pt/1.36 system-ui,sans-serif}.resume{width:auto;margin:0;padding:0;border:0;background:#fff}.resume nav,.skip{display:none}.resume .kicker{display:none}.resume h1{font-size:25pt}.resume h2{font-size:14pt}.resume h3{font-size:11pt}.resume-role{font-size:12pt}.resume a{color:#111}.resume section{border-color:#aaa;break-inside:avoid}.resume section p,.resume ul{margin-block:.35rem}}
+
+/* Added accessible neutral light and system settings; four existing palettes stay supported. */
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f5fa;--panel:#fff;--text:#121a29;--muted:#475267;--line:#aeb8cb;--accent:#42349d;--header:#f3f5fa;--flow:#e8edf8;--featured:#42349d;--planned:#4b4084;--on-accent:#fff;--focus:#42349d}
+:root[data-theme="system"]{color-scheme:dark;--bg:#0b101c;--panel:#151d2d;--text:#f6f8ff;--muted:#bcc8d9;--line:#4e5c78;--accent:#beb5ff;--header:#0c101d;--flow:#11182a;--featured:#8d85e8;--planned:#a5e7ef;--on-accent:#14102c;--focus:#f6f8ff}
+@media(prefers-color-scheme:light){:root[data-theme="system"]{color-scheme:light;--bg:#f3f5fa;--panel:#fff;--text:#121a29;--muted:#475267;--line:#aeb8cb;--accent:#42349d;--header:#f3f5fa;--flow:#e8edf8;--featured:#42349d;--planned:#4b4084;--on-accent:#fff;--focus:#42349d}}

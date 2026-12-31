@@ -2,7 +2,7 @@
   'use strict';
 
   const key = 'rithesh-portfolio-theme';
-  const themes = new Set(['original', 'mocha', 'aubergine', 'neon']);
+  const themes = new Set(['original', 'mocha', 'aubergine', 'neon', 'light', 'system']);
   const root = document.documentElement;
 
   function apply(value) {

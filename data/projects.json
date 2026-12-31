@@ -1,0 +1,110 @@
+{
+  "asOf": "2026-12-31",
+  "note": "Public evidence only. AI-assisted labs; statuses refer to documented local verification, not personal mastery or live production.",
+  "projects": [
+    {
+      "id": "webhook-gateway",
+      "name": "Reliable Webhook Gateway",
+      "path": "webhook-gateway",
+      "area": "Backend engineering",
+      "status": "Verified local lab",
+      "problem": "Deliver events without duplicating records, even during an outage.",
+      "architecture": "Signed HTTP intake → SQLite outbox → retry worker → mock CRM",
+      "tools": "Python · FastAPI · SQLite · PostgreSQL (earlier disposable test)",
+      "security": "Validate signatures and payloads, use the same durable ID and bytes on replay.",
+      "result": "One synthetic CRM record after two delivery attempts; 22 local SQLite tests recorded Dec 28.",
+      "limit": "No production CRM, real mobile/network or multi-sender concurrency proof."
+    },
+    {
+      "id": "support-copilot",
+      "name": "Support Engineer Copilot",
+      "path": "support-copilot",
+      "area": "Applied AI",
+      "status": "Verified local lab",
+      "problem": "Support engineers need cited answers or explicit handoff when evidence is missing.",
+      "architecture": "Question → scoped retrieval → evidence gate → answer or handoff",
+      "tools": "Python · FastAPI · LangGraph · pgvector",
+      "security": "Scope retrieval to permitted evidence; abstain when unsupported.",
+      "result": "22/22 answer-or-handoff decisions with hybrid retrieval on a synthetic development set.",
+      "limit": "Not independent evaluation, scalability or production accuracy."
+    },
+    {
+      "id": "secure-release",
+      "name": "Secure Release Pipeline",
+      "path": "secure-release",
+      "area": "DevSecOps",
+      "status": "Verified local rehearsal",
+      "problem": "Block bad releases while a stable service remains available.",
+      "architecture": "Test → health gate → promote or retain stable",
+      "tools": "Python · Docker · Helm · GitHub Actions template · Argo CD template",
+      "security": "Health checks prevent promotion; scan and cluster policy must be verified separately.",
+      "result": "HTTP 503 candidate blocked; HTTP 200 stable preserved in local test.",
+      "limit": "No verified image scan, cluster deployment or GitOps rollback."
+    },
+    {
+      "id": "mcp-docs",
+      "name": "MCP Developer Docs Assistant",
+      "path": "mcp-docs",
+      "area": "AI integration",
+      "status": "Verified local lab",
+      "problem": "Find versioned public API documentation without inventing routes.",
+      "architecture": "MCP tool → scoped exact catalog search → source citation",
+      "tools": "Python · MCP · unittest",
+      "security": "Read-only catalog; separate synthetic task and session policy denies cross-scope access.",
+      "result": "33 MCP lab tests recorded Dec 29; synthetic task scope demo one read, zero writes.",
+      "limit": "No production authentication or live ticket integration."
+    },
+    {
+      "id": "llm-gateway",
+      "name": "LLM Gateway with Fallbacks",
+      "path": "llm-gateway",
+      "area": "AI backend",
+      "status": "Verified local lab",
+      "problem": "A provider timeout should not silently derail a structured response.",
+      "architecture": "FastAPI → validate → primary timeout → approved fallback → usage receipt",
+      "tools": "Python · FastAPI · Pydantic · HTTPX",
+      "security": "Bound attempts, validate output, avoid logging incoming text, keep credentials outside the repository.",
+      "result": "Mock fallback and schema checks; 17 local tests recorded Dec 30 including disjoint usage counts.",
+      "limit": "No live provider calls, real cost or production authorization."
+    },
+    {
+      "id": "incident-triage",
+      "name": "Incident Triage Copilot",
+      "path": "incident-triage",
+      "area": "AIOps / SRE",
+      "status": "Verified local lab",
+      "problem": "Summarize duplicate alerts and evidence without taking autonomous action.",
+      "architecture": "Synthetic alerts → deduplicate → match logs → human review queue",
+      "tools": "Python · SQLite · Prometheus/Grafana configuration",
+      "security": "Validate entire batch, only suggest allowlisted review; no automatic remediation.",
+      "result": "19 local tests recorded Dec 25; sample two incidents from four distinct alerts.",
+      "limit": "No deployed monitoring stack or real incident outcomes."
+    },
+    {
+      "id": "serving-benchmark",
+      "name": "LLM Serving Benchmark",
+      "path": "serving-benchmark",
+      "area": "AI infrastructure",
+      "status": "Research experiment",
+      "problem": "Understand throughput, latency and error rates for concurrent generation.",
+      "architecture": "Load generator → loopback mock SSE → timing/error report",
+      "tools": "Python · SSE · planned vLLM/GPU experiment",
+      "security": "Use localhost synthetic traffic; don't expose a public endpoint.",
+      "result": "12/12 loopback mock requests, no errors in documented test.",
+      "limit": "No GPU, vLLM or real-model performance result."
+    },
+    {
+      "id": "ticket-classifier",
+      "name": "Fine-Tuned Support Ticket Classifier",
+      "path": "ticket-classifier",
+      "area": "Applied ML",
+      "status": "Research experiment",
+      "problem": "Compare a simple text baseline and a fine-tuned model on ticket categories.",
+      "architecture": "Scenario-separated synthetic dataset → baseline / LoRA → held-out evaluation",
+      "tools": "Python · PyTorch · Hugging Face Transformers · PEFT",
+      "security": "Synthetic data only, pinned model revision; independently annotated data needed.",
+      "result": "Four-epoch CPU LoRA run: 42/48 correct (87.5%) versus baseline 66.7% on synthetic holdout.",
+      "limit": "Small repeated scenario families; no live prompt baseline or production performance."
+    }
+  ]
+}

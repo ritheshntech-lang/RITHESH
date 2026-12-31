@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ritheshntech-lang.github.io/RITHESH/sitemap.xml

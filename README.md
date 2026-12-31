@@ -36,3 +36,33 @@ browser in your test environment, serve the site on port 8000, then run
 `node tests/browser.cjs`. Set `PORTFOLIO_URL` if testing a different base URL.
 Set `SHOT_DIR` to an existing folder to save desktop and mobile images and an
 A4 résumé PDF. The static site itself does not require these tools.
+
+## Cinematic Signal Studio (December 2026)
+
+The static portfolio keeps its original layout entry points, all eight local labs,
+four original palette choices and the existing replay. The redesigned homepage
+adds a portrait hero, scroll-associated timeline, accessible technical panels,
+project evidence registry, milestone album, research links, and a contact draft
+builder. It has no WebGL, paid service, analytics tracker or model API.
+
+- `data/projects.json`: reviewed public project metadata. The generated additional
+  lab cards are bounded by registry comments; `python scripts/render_projects.py`
+  updates only those cards. The three featured projects and career workflow's
+  **Latest lab** paragraph remain curated separately to preserve existing links.
+- `resume.pdf`: downloadable A4 public-facing résumé; regenerate with real public
+  URLs in PDF annotations whenever the approved résumé changes. The HTML résumé
+  remains printable and theme-aware.
+- `python tests/smoke.py`, `python scripts/render_projects.py --check`,
+  `node --test tests/theme.test.cjs` and `node --check cinematic.js` check the
+  dependency-free source. `python tests/cinematic_browser.py` uses optional
+  Python Playwright + Chromium; set `CHROMIUM_BIN`, `SHOT_DIR` and optionally
+  `AXE_JS` to a local axe-core build for responsive/interaction/contrast checks.
+- Keep original and approved assets; no walking sequence or fake journey photos.
+  Screen panels and skill nodes expose accessible readable content at all widths.
+  The local contact picker produces a mailto draft only; never sends.
+
+For ongoing verified updates: review public repo README, status, actual tests and
+limitations; update existing project cards instead of cloning them, maintain the
+journal pointer and rebuild/check only affected sections. Do not expose private
+repository/customer material. Review links, screenshot mobile/desktop and check
+accessibility each Sunday. Do not redesign daily.

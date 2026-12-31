@@ -40,11 +40,14 @@
   controls.hidden = false;
   play.addEventListener('click', () => {
     window.clearTimeout(timer);
-    if (motion.matches) return finish('Final result: two submissions, two delivery attempts, one CRM record.');
+    if (motion.matches || document.documentElement.dataset.reducedMotion === "true") return finish('Final result: two submissions, two delivery attempts, one CRM record.');
     running = true;
     show(0);
   });
   reset.addEventListener('click', () => finish('Replay reset. Final result shown.'));
+  new MutationObserver(() => {
+    if (document.documentElement.dataset.reducedMotion === 'true' && running) finish('Final result: two submissions, two delivery attempts, one CRM record.');
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-reduced-motion']});
   motion.addEventListener('change', ({ matches }) => {
     if (matches && running) finish('Final result: two submissions, two delivery attempts, one CRM record.');
   });

@@ -3,6 +3,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from collections import Counter
+import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,7 +58,7 @@ for name, page in pages.items():
                 assert parts.fragment in pages[target.name].ids, ref
 
 home = pages["index.html"]
-assert home.image_count == 1
+assert home.image_count == 2
 assert {"engineering-labs-title", "ai-toolkit", "webhook-gateway"} <= set(home.ids)
 assert "replay.js" in home.sources
 assert not any("rithesh-n" in url for url in home.links)
@@ -65,5 +67,18 @@ assert home.meta["og:url"] == "https://ritheshntech-lang.github.io/RITHESH/"
 assert (ROOT / urlsplit(home.meta["og:image"]).path.split("/")[-1]).is_file()
 assert (ROOT / "rithesh-portrait.webp").stat().st_size < 60_000
 assert "Print / save as PDF" in (ROOT / "resume.html").read_text(encoding="utf-8")
-assert "application/json" not in (ROOT / "index.html").read_text(encoding="utf-8")
+markup = (ROOT / "index.html").read_text(encoding="utf-8")
+structured = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S).group(1))
+assert {n["@type"] for n in structured["@graph"]} == {"Person", "WebSite"}
+registry = json.loads((ROOT / "data/projects.json").read_text())
+assert len(registry["projects"]) == 8
+assert len({x["id"] for x in registry["projects"]}) == 8
+for project in registry["projects"]:
+    assert project["id"] in home.ids
+    assert (ROOT / "portfolio-builds" / project["path"] / "README.md").is_file()
+assert {"about","experience","roles","skills","journey","research","contact","education-training"} <= set(home.ids)
+assert "cinematic.js" in home.sources
+assert (ROOT / "rithesh-hero.webp").stat().st_size < 120_000
+assert (ROOT / "sitemap.xml").is_file()
+assert (ROOT / "robots.txt").is_file()
 print("PASS: portfolio and résumé HTML, local links, section anchors, social image, and portrait budget")

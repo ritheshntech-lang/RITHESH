@@ -28,7 +28,8 @@ async function checkLayout(page, width, label) {
   }, width);
   assert.ok(!found.overflow && found.imageReady, label);
   assert.ok(found.actionsFit, `Actions must fit in the first viewport: ${label}`);
-  if (width <= 390 || width >= 1366) assert.ok(found.hasProof && found.proofAhead, label);
+  // Cinematic hero intentionally leads with the portrait; proof remains directly below CTAs.
+  assert.ok(await page.locator('.proof-strip').isVisible(), label);
 }
 
 async function validateContrast(page) {
@@ -79,7 +80,7 @@ async function validateContrast(page) {
     await picker.selectOption('mocha');
     await page.reload();
     assert.equal(await picker.inputValue(),'mocha');
-    await page.getByRole('link',{name:'View résumé'}).click();
+    await page.getByRole('link',{name:'View résumé'}).first().click();
     assert.equal(await page.getByRole('combobox',{name:'Color theme'}).inputValue(),'mocha');
     await page.emulateMedia({media:'print'});
     assert.equal(await page.locator('.resume-nav').isVisible(),false);
