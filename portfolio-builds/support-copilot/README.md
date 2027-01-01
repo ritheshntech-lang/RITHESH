@@ -73,3 +73,58 @@ The LangGraph adapter executes the same retrieve → conditional answer or hando
 For pgvector, set COPILOT_PG_DSN (outside source control) to a disposable Postgres database you own, with pgvector installed and permission to create the extension and a demo table. Run python pg_backend.py to seed the ten fictional vectors, then start the FastAPI entry point with COPILOT_PG_DSN set. With a configured fixture identity, HTTP queries Postgres only for the allowed document IDs and then uses the same scoped local text and retrieval gate. The standard CLI and evaluation do not need a database. An earlier isolated unscoped smoke run verified PostgreSQL 16.2 / pgvector 0.6.2 seeding and six results matching the local backend across both retrieval modes. The scoped query construction is mock-tested; the scoped live database path has not been reverified.
 
 Extractive output makes citation checks easy but cannot synthesize multiple runbooks. Feature hashing is cheap and reproducible but weak on unfamiliar wording. Production use would require validated source access, unseen eval questions, and an operational review queue.
+
+## Revision-aware evidence receipt (Jan 1, 2027)
+
+An unchanged document ID is not evidence that the answer used the current
+revision. Every answered CLI/API response now includes a `receipt` object in
+its citation: document ID, explicit fixture revision, SHA-256, title and the
+exact nonempty returned passage. The checksum uses canonical UTF-8 JSON of
+`id`, `revision`, `title` and `text` (sorted keys, compact separators, no
+whitespace normalization inside values). An incomplete source cannot issue a
+receipt and the answer path hands off. These are local fixture revisions, not
+claims about the historical publication version of a real runbook.
+
+```mermaid
+flowchart LR
+  Q[Question] --> R[Existing scoped retrieval and gate]
+  R -->|Answer| I[Exact evidence receipt]
+  R -->|Insufficient evidence| H[Handoff]
+  I --> C[Independent fixed-reference comparison]
+  F[Frozen expected ID revision digest and passage] --> C
+  C -->|All match| P[Fixture pass]
+  C -->|Stale or mismatched| X[Fixture rejection]
+```
+
+Run the separately labeled receipt regression:
+
+```sh
+python evaluate_receipts.py
+python evaluate.py
+python -m unittest discover -s tests -v
+```
+
+The receipt check uses a frozen expected RB-02 fixture that is not computed
+from the retrieved answer. Exact ID, revision, digest, nonempty passage,
+source and answer must match; missing data, incorrect passage, unknown
+ID, multiple citations or a handoff cannot pass a supported receipt check.
+A synthetic older same-ID revision is actually retrieved with the existing
+search path; the original ID-only check accepts it, while exact receipt
+verification rejects it.
+
+| Separate fixed mutation fixture | Observed on Jan 1 |
+| --- | ---: |
+| Legacy supported-case ID-only rule | 3/11 decisions correct |
+| Exact receipt comparison | 11/11 decisions correct |
+| New receipt test methods | 13/13 passed |
+| Total lab tests | 29 passed, 1 optional LangGraph skipped |
+
+The unchanged original development fixture still reports vector 20/22 and
+hybrid 22/22 correct answer-or-handoff decisions, both with recall@3 of
+17/17. These metrics are different: the 11-case mutation fixture measures
+deterministic receipt equality, not retrieval accuracy, semantic correctness,
+real model hallucinations or an independent benchmark. The receipt is
+unkeyed, not a signature or proof of trusted source provenance. The comparison
+only works against a separately trusted reference; authenticated storage,
+revocation, index refresh, live pgvector and real distributed freshness
+remain unverified. No model/provider call or new dependency was added.

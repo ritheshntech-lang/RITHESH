@@ -12,6 +12,7 @@ except ModuleNotFoundError as exc:
     TestClient = None
 
 from copilot import CORPUS, ROOT
+from evidence_receipt import issue_receipt, verify_exact_receipt
 from pg_backend import PgVectors
 
 
@@ -35,7 +36,9 @@ class ScopedAPI(unittest.TestCase):
                     result = response.json()
                     self.assertEqual(result["status"], "answered")
                     self.assertEqual([c["id"] for c in result["citations"]], [expected])
-                    self.assertEqual(result["answer"], next(d["text"] for d in CORPUS if d["id"] == expected))
+                    doc = next(d for d in CORPUS if d["id"] == expected)
+                    self.assertEqual(result["answer"], doc["text"])
+                    self.assertTrue(verify_exact_receipt(result, issue_receipt(doc)))
 
     def test_no_or_unknown_identity_denied_even_if_request_supplies_headers(self):
         for principal in (None, "", "not-a-fixture"):

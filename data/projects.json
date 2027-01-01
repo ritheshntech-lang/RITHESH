@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "note": "Public evidence only. AI-assisted labs; statuses refer to documented local verification, not personal mastery or live production.",
   "projects": [
     {
@@ -22,11 +22,11 @@
       "area": "Applied AI",
       "status": "Verified local lab",
       "problem": "Support engineers need cited answers or explicit handoff when evidence is missing.",
-      "architecture": "Question → scoped retrieval → evidence gate → answer or handoff",
+      "architecture": "Question → scoped retrieval → evidence gate → answer with receipt or handoff",
       "tools": "Python · FastAPI · LangGraph · pgvector",
-      "security": "Scope retrieval to permitted evidence; abstain when unsupported.",
-      "result": "22/22 answer-or-handoff decisions with hybrid retrieval on a synthetic development set.",
-      "limit": "Not independent evaluation, scalability or production accuracy."
+      "security": "Scope retrieval; exact fixture receipt binds ID, revision, digest and passage; not source authentication.",
+      "result": "Hybrid 22/22 on synthetic development set; separate fixed receipt fixture 11/11 versus legacy ID-only 3/11 (Jan 1).",
+      "limit": "Not independent evaluation, semantic accuracy, production source freshness or scalability."
     },
     {
       "id": "secure-release",

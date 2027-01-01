@@ -8,6 +8,8 @@ import math
 from pathlib import Path
 import re
 
+from evidence_receipt import issue_receipt
+
 ROOT = Path(__file__).resolve().parent
 CORPUS = json.loads((ROOT / "runbooks.json").read_text(encoding="utf8"))
 STOP = set("a an the is on are at to i my how do what does if for in of with and it its me there our when which can who why after before from about give should have has".split())
@@ -100,8 +102,13 @@ class Search:
     @staticmethod
     def answer(state):
         d = state["ranked"][0]["doc"]
+        try:
+            receipt = issue_receipt(d)
+        except ValueError:
+            return Search.handoff(state)
         return {"result": {"status": "answered", "answer": d["text"], "citations": [
-            {"id": d["id"], "title": d["title"], "source": "runbooks.json#" + d["id"]}
+            {"id": d["id"], "title": d["title"], "source": "runbooks.json#" + d["id"],
+             "receipt": receipt.to_dict()}
         ]}}
 
     @staticmethod
